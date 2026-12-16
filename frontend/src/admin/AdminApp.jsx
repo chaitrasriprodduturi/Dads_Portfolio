@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { ExternalLink, FolderOpen, Inbox, LayoutGrid, LogOut, Settings as Cog, Gauge } from "lucide-react";
 import { api, errMsg } from "../lib/api";
+import { toast } from "sonner";
 import { Monogram } from "../components/site/Monogram";
 import Dashboard from "./Dashboard";
 import Projects from "./Projects";
@@ -35,7 +36,54 @@ function Login({ onDone }) {
         <label className="mt-6 block"><span className="a-label">Password</span><input className="field" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" data-testid="admin-password-input" /></label>
         {err && <p className="text-[#d33] text-sm mt-4" role="alert" data-testid="admin-login-error">{err}</p>}
         <button disabled={busy} className="btn btn-solid mt-8 justify-center" data-testid="admin-login-submit">{busy ? "Signing in…" : "Sign in"}</button>
+        <Forgot />
         <Link to="/" className="meta text-mute mt-8 ulink w-fit">← Back to site</Link>
+      </form>
+    </div>
+  );
+}
+
+function Forgot() {
+  const [state, setState] = useState("idle");
+  const [err, setErr] = useState("");
+  const send = async () => {
+    setState("busy"); setErr("");
+    try { await api.post("/auth/forgot"); setState("sent"); } catch (x) { setErr(errMsg(x)); setState("idle"); }
+  };
+  if (state === "sent") return <p className="text-sm mt-5 text-mute" role="status" data-testid="forgot-sent">If email is set up, a reset link is on its way to the owner’s inbox. It works once and expires in 30 minutes.</p>;
+  return (
+    <div className="mt-5">
+      <button type="button" onClick={send} disabled={state === "busy"} className="text-sm ulink w-fit" data-testid="forgot-password-btn">{state === "busy" ? "Sending…" : "Forgot password? Email me a reset link"}</button>
+      {err && <p className="text-[#d33] text-sm mt-2" role="alert" data-testid="forgot-error">{err}</p>}
+    </div>
+  );
+}
+
+function Reset({ onDone }) {
+  const token = new URLSearchParams(window.location.search).get("token") || "";
+  const [pw, setPw] = useState("");
+  const [pw2, setPw2] = useState("");
+  const [err, setErr] = useState("");
+  const [busy, setBusy] = useState(false);
+  const nav = useNavigate();
+  const submit = async (e) => {
+    e.preventDefault(); setErr("");
+    if (pw.length < 10) return setErr("Use at least 10 characters.");
+    if (pw !== pw2) return setErr("The two passwords don’t match.");
+    setBusy(true);
+    try { await api.post("/auth/reset", { token, new: pw }); toast.success("Password updated"); await onDone(); nav("/admin", { replace: true }); } catch (x) { setErr(errMsg(x)); } finally { setBusy(false); }
+  };
+  return (
+    <div className="min-h-screen grid place-items-center p-8" data-testid="admin-reset-page">
+      <form onSubmit={submit} className="max-w-md w-full">
+        <Monogram size={36} className="mb-10" />
+        <h1 className="font-display text-4xl tracking-tight">Set a new password</h1>
+        {!token && <p className="text-[#d33] text-sm mt-4" role="alert">This link is missing its reset code. Request a new link from the sign-in page.</p>}
+        <label className="mt-10 block"><span className="a-label">New password</span><input className="field" type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" data-testid="reset-password-input" /></label>
+        <label className="mt-6 block"><span className="a-label">Repeat new password</span><input className="field" type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" data-testid="reset-password-confirm" /></label>
+        {err && <p className="text-[#d33] text-sm mt-4" role="alert" data-testid="reset-error">{err}</p>}
+        <button disabled={busy || !token} className="btn btn-solid mt-8 justify-center w-full" data-testid="reset-submit">{busy ? "Saving…" : "Save new password"}</button>
+        <Link to="/admin/login" className="meta text-mute mt-8 ulink w-fit inline-block">← Back to sign in</Link>
       </form>
     </div>
   );
@@ -73,6 +121,7 @@ export default function AdminApp() {
   return (
     <Routes>
       <Route path="login" element={auth ? <Navigate to="/admin" replace /> : <Login onDone={check} />} />
+      <Route path="reset" element={<Reset onDone={check} />} />
       <Route path="*" element={!auth ? <Navigate to="/admin/login" replace /> : (
         <Shell onLogout={() => setAuth(false)}>
           <Routes>

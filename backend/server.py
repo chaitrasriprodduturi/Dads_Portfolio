@@ -78,21 +78,30 @@ def client_ip(req: Request) -> str:
 
 # ---------- auth ----------
 def make_token(sub: str, kind: str = "admin", hours: int = 24 * 7) -> str:
-    return jwt.encode({"sub": sub, "k": kind, "exp": datetime.now(timezone.utc) + timedelta(hours=hours)}, JWT_SECRET, "HS256")
+    t = datetime.now(timezone.utc)
+    return jwt.encode({"sub": sub, "k": kind, "iat": int(t.timestamp()), "exp": t + timedelta(hours=hours)}, JWT_SECRET, "HS256")
 
 
-def read_token(tok: str, kind: str = "admin") -> Optional[str]:
+def read_claims(tok: str, kind: str = "admin") -> Optional[dict]:
     try:
         p = jwt.decode(tok, JWT_SECRET, algorithms=["HS256"])
-        return p["sub"] if p.get("k") == kind else None
+        return p if p.get("k") == kind else None
     except Exception:  # noqa: BLE001
         return None
 
 
+def read_token(tok: str, kind: str = "admin") -> Optional[str]:
+    p = read_claims(tok, kind)
+    return p["sub"] if p else None
+
+
 async def is_admin(req: Request) -> bool:
     tok = req.cookies.get("np_admin") or (req.headers.get("authorization") or "").replace("Bearer ", "")
-    sub = read_token(tok) if tok else None
-    return bool(sub and await db.admins.find_one({"email": sub}))
+    c = read_claims(tok) if tok else None
+    if not c:
+        return False
+    admin = await db.admins.find_one({"email": c["sub"]})
+    return bool(admin and c.get("iat", 0) >= admin.get("pw_changed_at", 0))
 
 
 async def require_admin(req: Request):
@@ -133,12 +142,67 @@ class PwIn(BaseModel):
     new: str = Field(min_length=10)
 
 
+async def set_password(new: str):
+    await db.admins.update_one({"email": ADMIN_EMAIL}, {"$set": {"password_hash": bcrypt.hashpw(new.encode(), bcrypt.gensalt()).decode(),
+                                                          "custom": True, "pw_changed_at": int(time.time())}})
+
+
 @api.post("/admin/password", dependencies=[Depends(require_admin)])
-async def change_password(body: PwIn):
+async def change_password(body: PwIn, res: Response):
     admin = await db.admins.find_one({"email": ADMIN_EMAIL})
     if not bcrypt.checkpw(body.current.encode(), admin["password_hash"].encode()):
         raise HTTPException(400, "Current password is incorrect")
-    await db.admins.update_one({"email": ADMIN_EMAIL}, {"$set": {"password_hash": bcrypt.hashpw(body.new.encode(), bcrypt.gensalt()).decode(), "custom": True}})
+    await set_password(body.new)
+    res.set_cookie("np_admin", make_token(ADMIN_EMAIL), httponly=True, secure=True, samesite="lax", max_age=7 * 86400, path="/")
+    return {"ok": True}
+
+
+def site_base(req: Request) -> str:
+    """Reset links only ever point at this app: the visitor's origin if it is a known app host, else SITE_URL."""
+    fallback = os.environ.get("SITE_URL", "").rstrip("/")
+    origin = (req.headers.get("origin") or "").rstrip("/")
+    host = origin.split("://", 1)[-1]
+    allowed = {fallback.split("://", 1)[-1]} | {h.strip().split("://", 1)[-1].rstrip("/") for h in os.environ.get("CORS_ORIGINS", "").split(",") if h.strip() not in ("", "*")}
+    if origin.startswith("https://") and (host in allowed or host.endswith((".emergentagent.com", ".emergent.host"))):
+        return origin
+    return fallback
+
+
+@api.post("/auth/forgot")
+async def forgot_password(req: Request):
+    rate_limit(f"forgot:{client_ip(req)}", 1, 60)
+    rate_limit("forgot:all", 5, 3600)
+    base = site_base(req)
+    if base:
+        raw = secrets.token_urlsafe(32)
+        await db.password_resets.update_many({"used": False}, {"$set": {"used": True}})
+        await db.password_resets.insert_one({"hash": hashlib.sha256(raw.encode()).hexdigest(), "used": False,
+                                             "expires": int(time.time()) + 1800, "created_at": now()})
+        link = f"{base}/admin/reset?token={raw}"
+        html = (f'<table width="100%" cellpadding="0" cellspacing="0" style="font-family:Arial,sans-serif;color:#141414"><tr><td style="padding:24px">'
+                f'<p style="font-size:18px;font-weight:bold;margin:0 0 12px">Reset your admin password</p>'
+                f'<p style="margin:0 0 20px;line-height:1.5">Someone asked to reset the admin password for your portfolio. The link works once and expires in 30 minutes.</p>'
+                f'<p style="margin:0 0 24px"><a href="{escape(link)}" style="background:#141414;color:#ffffff;padding:12px 20px;text-decoration:none;display:inline-block">Set a new password</a></p>'
+                f'<p style="margin:0;color:#666;font-size:13px">If you didn\'t ask for this, ignore this email; your password stays the same.</p>'
+                f'<p style="margin:24px 0 0;color:#999;font-size:12px">Nithish Prodduturi Portfolio</p></td></tr></table>')
+        await send_email(to=[ADMIN_EMAIL], subject="Reset your portfolio admin password", html=html)
+    return {"ok": True}
+
+
+class ResetIn(BaseModel):
+    token: str
+    new: str = Field(min_length=10, max_length=200)
+
+
+@api.post("/auth/reset")
+async def reset_password(body: ResetIn, req: Request, res: Response):
+    rate_limit(f"reset:{client_ip(req)}", 10, 900)
+    h = hashlib.sha256(body.token.encode()).hexdigest()
+    r = await db.password_resets.find_one_and_update({"hash": h, "used": False, "expires": {"$gt": int(time.time())}}, {"$set": {"used": True}})
+    if not r:
+        raise HTTPException(400, "This reset link is invalid or has expired. Request a new one.")
+    await set_password(body.new)
+    res.set_cookie("np_admin", make_token(ADMIN_EMAIL), httponly=True, secure=True, samesite="lax", max_age=7 * 86400, path="/")
     return {"ok": True}
 
 
