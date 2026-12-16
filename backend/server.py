@@ -780,8 +780,10 @@ async def notify_enquiry(enq: dict):
 
 @api.post("/enquiries")
 async def create_enquiry(body: EnquiryIn, req: Request, bg: BackgroundTasks):
-    if body.website or (0 < body.elapsed_ms < 2500):
+    if body.website:
         return {"ok": True}
+    if 0 < body.elapsed_ms < 1200:
+        raise HTTPException(429, "That was quick! Please check your details and send again.")
     if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", body.email.strip()):
         raise HTTPException(422, "Please enter a valid email address")
     rate_limit(f"enq:{client_ip(req)}", 5, 3600)

@@ -22,7 +22,7 @@ function usePdfMedia(initial) {
   useEffect(() => { setM(initial); }, [initial]);
   useEffect(() => {
     if (!m || m.pdf?.status !== "processing") return undefined;
-    const t = setTimeout(() => api.get(`/media-info/${m.id}`).then((r) => setM(r.data)).catch(() => {}), 2500);
+    const t = setTimeout(() => api.get(`/media-info/${m.id}`).then((r) => setM(r.data)).catch(() => setM((x) => ({ ...x }))), 2500);
     return () => clearTimeout(t);
   }, [m]);
   return m;
@@ -139,7 +139,7 @@ export function Reader({ media: initial, mode: initialMode = "flipbook", allowDo
 
       <div className="relative flex-1 min-h-0 grid place-items-center overflow-hidden px-3 py-4" {...(mode === "slideshow" ? swipe : {})} data-cursor={mode === "flipbook" ? "Flip" : undefined}>
         {!ready && mode === "flipbook" && (
-          <div className="text-center"><img src={mediaUrl(m, "preview")} alt="" className="max-h-[50vh] mx-auto opacity-60" /><p className="meta mt-4 text-[#cfcfcf]">Preparing pages · {m.pdf?.rendered || 0}/{n}</p></div>
+          <div className="text-center"><img src={mediaUrl(m, "preview")} alt="" className="max-h-[50vh] mx-auto opacity-60" />{m.pdf?.status === "processing" ? <p className="meta mt-4 text-[#cfcfcf]">Preparing pages · {m.pdf?.rendered || 0}/{n}</p> : <p className="meta mt-4 text-[#cfcfcf]" data-testid="flipbook-unavailable">The flipbook isn’t available right now. <button className="ulink text-white" onClick={() => setMode("standard")}>Open the standard PDF view</button></p>}</div>
         )}
         {mode === "flipbook" && ready && <div ref={host} className="mx-auto" data-testid="flipbook" />}
         {(mode === "slideshow" || mode === "single") && (

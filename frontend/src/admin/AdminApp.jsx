@@ -43,9 +43,9 @@ function Login({ onDone }) {
 
 const NAV = [["", "Overview", Gauge], ["projects", "Projects", LayoutGrid], ["media", "Media", FolderOpen], ["enquiries", "Enquiries", Inbox], ["settings", "Settings", Cog]];
 
-function Shell({ children }) {
+function Shell({ children, onLogout }) {
   const nav = useNavigate();
-  const logout = async () => { await api.post("/auth/logout"); nav("/admin/login"); };
+  const logout = async () => { await api.post("/auth/logout").catch(() => {}); onLogout(); nav("/admin/login", { replace: true }); };
   return (
     <div className="min-h-screen md:grid md:grid-cols-[220px_1fr]" data-testid="admin-shell">
       <aside className="md:sticky md:top-0 md:h-screen border-b md:border-b-0 md:border-r border-line p-4 md:p-5 flex md:flex-col gap-1 overflow-x-auto bg-paper z-10">
@@ -74,7 +74,7 @@ export default function AdminApp() {
     <Routes>
       <Route path="login" element={auth ? <Navigate to="/admin" replace /> : <Login onDone={check} />} />
       <Route path="*" element={!auth ? <Navigate to="/admin/login" replace /> : (
-        <Shell>
+        <Shell onLogout={() => setAuth(false)}>
           <Routes>
             <Route index element={<Dashboard />} />
             <Route path="projects" element={<Projects />} />

@@ -51,7 +51,7 @@ export function VideoPlayer({ m, poster, url, className = "", dark }) {
       {!st.playing && (
         <button onClick={toggle} className="absolute inset-0 m-auto w-20 h-20 rounded-full bg-signal text-white grid place-items-center transition-transform duration-500 hover:scale-110" aria-label="Play video" data-testid="video-play-btn"><Play size={26} fill="currentColor" /></button>
       )}
-      <div className={`absolute inset-x-0 bottom-0 p-3 sm:p-4 bg-gradient-to-t from-black/80 to-transparent text-white transition-opacity duration-300 ${st.playing ? "opacity-0 group-hover:opacity-100 focus-within:opacity-100" : "opacity-100"}`}>
+      <div className={`absolute inset-x-0 bottom-0 p-3 sm:p-4 bg-gradient-to-t from-black/80 to-transparent text-white transition-opacity duration-300 ${st.playing ? "opacity-0 group-hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100" : "opacity-100"}`}>
         <input type="range" min={0} max={st.d || 0} step="0.05" value={st.t} onChange={(e) => { el().currentTime = Number(e.target.value); }} aria-label="Seek" className="w-full accent-[#FF4D00] h-1 cursor-pointer" data-testid="video-scrub" />
         <div className="flex items-center gap-3 mt-2 meta !text-[11px]">
           <button onClick={toggle} aria-label={st.playing ? "Pause" : "Play"} data-testid="video-toggle">{st.playing ? <Pause size={16} /> : <Play size={16} />}</button>
