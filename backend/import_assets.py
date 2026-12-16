@@ -29,6 +29,7 @@ ITEMS = [
     (["17b3369e921347feac6432e6cdf1c7f2_Spider_1080x1920.mp4"], "Spider", ["Motion Graphics"], "video"),
     (["998c10c35c9141b9a2c46c531551efc0_Video-3781.mp4"], "Video 3781", ["Motion Graphics"], "video"),
     (["2d6f5b31047c4a368f1a3ff9700d35dd_Stopmotion_V02.mp4"], "Stop Motion", ["Motion Graphics"], "video"),
+    (["b9b4fa4794cd41109f693b8ad0f6163b_pink%20saree.mp4"], "Pink Saree", ["Motion Graphics"], "video"),
 ]
 
 
@@ -37,9 +38,9 @@ def main():
     s.post(f"{API}/auth/login", json={"email": os.environ["ADMIN_EMAIL"], "password": os.environ["ADMIN_PASSWORD"]}).raise_for_status()
     s.cookies.set("np_admin", s.cookies.get("np_admin"))
     cats = {c["name"]: c["id"] for c in s.get(f"{API}/admin/categories").json()}
-    existing = {p["title"] for p in s.get(f"{API}/admin/projects").json()["projects"]}
+    existing = {x for p in s.get(f"{API}/admin/projects").json()["projects"] for x in (p["title"], p["slug"])}
     for files, title, cnames, template in ITEMS:
-        if title in existing:
+        if title in existing or title.lower().replace(" ", "-") in existing:
             print("skip", title); continue
         mids = []
         for f in files:

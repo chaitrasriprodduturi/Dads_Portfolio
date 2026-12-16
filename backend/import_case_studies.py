@@ -127,6 +127,8 @@ async def main(path):
         json.dump(allp, open(f"/app/backend/backups/projects-{stamp}.json", "w"), default=str, indent=1)
     media = {m["id"]: m async for m in db.media.find({"deleted": False}, {"_id": 0})}
     for c in cases:
+        if len(sys.argv) > 2 and c["slug"] not in sys.argv[2:]:
+            continue
         p = await db.projects.find_one({"slug": c["slug"], "deleted": {"$ne": True}}, {"_id": 0})
         if not p:
             print("MISSING", c["slug"]); continue

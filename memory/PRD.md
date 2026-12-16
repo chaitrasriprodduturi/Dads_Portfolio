@@ -14,6 +14,7 @@ React (CRA) + FastAPI + MongoDB. Emergent Object Storage (media), Emergent manag
 - Initial build, Wix import (21) + supplied assets (39 projects total).
 - Refinement pass (Work page, nav, homepage type, Services, Contact, admin needs-details, flipbook pinch).
 - 2026-12-16: Case studies — `backend/import_case_studies.py` (backup in `backend/backups/projects-20261216T195502.json`), all 39 populated; HEX sampled from artwork/PDF pages/video frames (review flags on ~17 uncertain colours, admin-only). New `components/project/CaseStudy.jsx` + `admin/CaseEditor.jsx`; project page reordered; Back to Work restores last gallery URL (Work & category pages); prev/next never duplicates; hidden blocks/sections and review flags stripped from public API.
+- 2026-12-16: Added "Pink Saree" video (Motion Graphics, published) → 40 projects. import_assets.py now skips by title or slug (renamed titles previously caused duplicates; 17 accidental duplicates purged, Vedmantra Logo (artboard-2) restored from backup with same ID + case study).
 
 ## Backlog
 - P0: Private/draft media served without access check; locked project metadata in public response; PDF download restriction on original route.
