@@ -68,7 +68,7 @@ export function Cursor() {
   return (
     <motion.div aria-hidden className="fixed top-0 left-0 z-[95] pointer-events-none" style={{ x: sx, y: sy }}>
       <motion.div className="-translate-x-1/2 -translate-y-1/2 bg-signal text-white rounded-full grid place-items-center meta !text-[11px]"
-        animate={{ width: label ? 84 : 0, height: label ? 84 : 0, opacity: label ? 1 : 0 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
+        animate={{ width: label ? 58 : 0, height: label ? 58 : 0, opacity: label ? 1 : 0 }} transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
         {label && <span>{label}</span>}
       </motion.div>
     </motion.div>

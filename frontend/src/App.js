@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
@@ -14,7 +14,6 @@ const Category = lazy(() => import("./pages/Category"));
 const Project = lazy(() => import("./pages/Project"));
 const About = lazy(() => import("./pages/About"));
 const Services = lazy(() => import("./pages/Services"));
-const Recruiter = lazy(() => import("./pages/Recruiter"));
 const Contact = lazy(() => import("./pages/Contact"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const AdminApp = lazy(() => import("./admin/AdminApp"));
@@ -42,7 +41,7 @@ function PublicShell() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] bg-ink text-paper px-3 py-2">Skip to content</a>
       <Nav />
       <Cursor />
-      <motion.main id="main" key={loc.pathname} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
+      <motion.main id="main" key={loc.pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}>
         <Suspense fallback={<div className="h-screen" />}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -51,7 +50,7 @@ function PublicShell() {
             <Route path="/project/:slug" element={<Project />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
-            <Route path="/recruiter" element={<Recruiter />} />
+            <Route path="/recruiter" element={<Navigate to="/about" replace />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
@@ -66,7 +65,7 @@ export default function App() {
     <BrowserRouter>
       <SiteProvider>
         <TransitionProvider>
-          <Toaster position="bottom-center" toastOptions={{ style: { borderRadius: 0, fontFamily: "IBM Plex Mono", fontSize: 12, background: "var(--fg)", color: "var(--bg)", border: 0 } }} />
+          <Toaster position="bottom-center" toastOptions={{ style: { borderRadius: 0, fontFamily: "Manrope", fontSize: 14, background: "var(--fg)", color: "var(--bg)", border: 0 } }} />
           <Routes>
             <Route path="/admin/*" element={<Suspense fallback={<div className="h-screen" />}><AdminApp /></Suspense>} />
             <Route path="/*" element={<PublicShell />} />

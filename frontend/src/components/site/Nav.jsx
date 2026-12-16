@@ -6,7 +6,7 @@ import { Monogram } from "./Monogram";
 import { Magnetic, LocalTime, CopyEmail, SocialLinks } from "./Bits";
 import { useSite } from "../../lib/api";
 
-const DEFAULT_NAV = [{ label: "Work", path: "/work" }, { label: "About", path: "/about" }, { label: "Services", path: "/services" }, { label: "Recruiter", path: "/recruiter" }];
+const DEFAULT_NAV = [{ label: "Work", path: "/work" }, { label: "About", path: "/about" }, { label: "Services", path: "/services" }];
 
 export function useTheme() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
@@ -25,7 +25,7 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const loc = useLocation();
-  const items = (site.nav?.length ? site.nav.filter((n) => n.visible !== false) : DEFAULT_NAV);
+  const items = (site.nav?.length ? site.nav.filter((n) => n.visible !== false && n.path !== "/recruiter") : DEFAULT_NAV);
   useEffect(() => { setOpen(false); }, [loc.pathname]);
   useEffect(() => {
     const f = () => setScrolled(window.scrollY > 40);
@@ -43,7 +43,7 @@ export function Nav() {
             <Monogram size={34} className="transition-transform duration-500 group-hover:-rotate-6" />
             <span className="meta hidden sm:inline text-mute group-hover:text-ink transition-colors">Nithish Prodduturi</span>
           </Link>
-          <nav className="hidden md:flex items-center gap-8 text-[15px]" aria-label="Primary">
+          <nav className="hidden md:flex items-center gap-8 text-[15px] font-medium" aria-label="Primary">
             {items.map((n, i) => (
               <NavLink key={n.path} to={n.path} className="relative group" data-testid={`nav-${n.label.toLowerCase()}`}>
                 {({ isActive }) => (
@@ -55,7 +55,7 @@ export function Nav() {
                 )}
               </NavLink>
             ))}
-            <Magnetic><Link to="/contact" className="btn btn-solid !py-2.5 !px-4" data-testid="nav-lets-talk">Let’s Talk ↗</Link></Magnetic>
+            <Magnetic><NavLink to="/contact" className="btn btn-solid !py-2.5 !px-4" data-testid="nav-lets-talk">Let’s Talk ↗</NavLink></Magnetic>
             <button onClick={toggle} aria-label="Toggle colour theme" className="w-9 h-9 grid place-items-center border border-line hover:border-ink transition-colors" data-testid="theme-toggle">
               {dark ? <Sun size={15} /> : <Moon size={15} />}
             </button>

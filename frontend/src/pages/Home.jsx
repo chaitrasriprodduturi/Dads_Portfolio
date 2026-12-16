@@ -143,30 +143,30 @@ export default function Home() {
   return (
     <section className="relative h-[100svh] min-h-[600px] mx flex flex-col pt-24 sm:pt-28 pb-5 overflow-hidden" data-testid="home-hero">
       <div className="flex justify-between items-start gap-4 fade-up" style={{ animationDelay: ".1s" }}>
-        <span className="meta text-mute">(Portfolio) — {new Date().getFullYear()}<span className="hidden sm:inline"> / {site.title}</span></span>
+        <span className="meta text-mute hidden sm:inline">(Portfolio) — {new Date().getFullYear()} / {site.title}</span>
         <Availability className="text-right" />
       </div>
 
       <div className="flex-1 flex flex-col justify-center min-h-0">
-        <h1 ref={stage} className="relative h-display select-none will-change-transform hero-name" style={{ opacity: revealed || !pix ? 1 : 0.001, transition: "opacity .5s ease", fontVariationSettings: `'wght' ${base}`, fontWeight: base, transformStyle: "preserve-3d" }} aria-label={`${h.first} ${h.last}.`} data-testid="hero-name">
+        <h1 ref={stage} className="relative h-display select-none will-change-transform hero-name" style={{ letterSpacing: "-0.045em", opacity: revealed || !pix ? 1 : 0.001, transition: "opacity .5s ease", fontVariationSettings: `'wght' ${base}`, fontWeight: base, transformStyle: "preserve-3d" }} aria-label={`${h.first} ${h.last}.`} data-testid="hero-name">
           <Word text={h.first || "NITHISH"} delay={0.25} pix={pix} />
           <Word text={h.last || "PRODDUTURI"} delay={0.42} withPeriod periodRef={period} pix={pix} />
         </h1>
       </div>
 
       <div className="grid grid-cols-12 gap-x-6 gap-y-5 items-end pb-6">
-        <p className="col-span-12 md:col-span-5 font-serif italic leading-[1.02] fade-up" style={{ fontSize: "clamp(1.9rem, 3.6vw, 3.4rem)", animationDelay: "1.05s" }} data-testid="hero-tagline">{h.tagline}</p>
-        <div className="col-span-12 sm:col-span-6 md:col-span-4 fade-up" style={{ animationDelay: "1.15s" }}>
-          <p className="meta">{h.roles}</p>
-          <p className="text-mute text-[15px] mt-2">{h.location_line}</p>
+        <p className="col-span-12 lg:col-span-5 font-serif italic leading-[1.02] fade-up" style={{ fontSize: "clamp(2rem, 3.4vw, 3.25rem)", animationDelay: "1.05s" }} data-testid="hero-tagline">{h.tagline}</p>
+        <div className="col-span-12 sm:col-span-6 lg:col-span-3 fade-up lg:pb-1" style={{ animationDelay: "1.15s" }}>
+          <p className="text-[15px] font-semibold leading-snug">{(h.roles || "").split("·").map((r, i, a) => <span key={i}><span className="whitespace-nowrap">{r.trim()}{i < a.length - 1 && <span className="text-signal mx-1.5">·</span>}</span>{i < a.length - 1 && " "}</span>)}</p>
+          <p className="text-mute text-[15px] mt-1">{h.location_line}</p>
         </div>
-        <div className="col-span-12 sm:col-span-6 md:col-span-3 flex flex-wrap sm:flex-col md:items-end gap-3 fade-up" style={{ animationDelay: "1.25s" }}>
+        <div className="col-span-12 sm:col-span-6 lg:col-span-4 flex flex-wrap sm:justify-end gap-3 fade-up" style={{ animationDelay: "1.25s" }}>
           <Magnetic><Link to="/work" onClick={explore} className="btn btn-solid" data-testid="hero-explore-btn" data-cursor="Explore">Explore My Work ↗</Link></Magnetic>
-          <Magnetic><a href={`${BASE}/api/resume`} onClick={resume} className="btn btn-ghost" data-testid="hero-resume-btn">Download Resume ↓</a></Magnetic>
+          <Magnetic><a href={`${BASE}/api/resume`} onClick={resume} className="btn btn-ghost" data-testid="hero-resume-btn">Download Résumé ↓</a></Magnetic>
         </div>
       </div>
 
-      <footer className="rule pt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[13px] fade-up" style={{ animationDelay: "1.35s" }} data-testid="home-footer">
+      <footer className="rule pt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[14px] fade-up" style={{ animationDelay: "1.35s" }} data-testid="home-footer">
         <CopyEmail className="meta" />
         <SocialLinks className="meta" />
         <span className="flex gap-6 text-mute"><LocalTime /><span className="meta hidden lg:inline">© {new Date().getFullYear()} {site.full_name}</span></span>

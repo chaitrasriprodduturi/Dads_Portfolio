@@ -84,7 +84,7 @@ export function Reader({ media: initial, mode: initialMode = "flipbook", allowDo
     container.style.height = `${pageH}px`;
     const flip = new PageFlip(book, {
       width: pageW, height: pageH, size: "fixed", showCover: n > 2, usePortrait: true, drawShadow: true,
-      maxShadowOpacity: 0.55, flippingTime: 820, mobileScrollSupport: false, autoSize: false, showPageCorners: true, startPage: 0,
+      maxShadowOpacity: 0.42, flippingTime: 900, swipeDistance: 24, mobileScrollSupport: false, autoSize: false, showPageCorners: true, startPage: 0,
     });
     flip.loadFromHTML(pages);
     flip.on("flip", (e) => { setPage(e.data); load(e.data); if (soundRef.current) flipSound(); });

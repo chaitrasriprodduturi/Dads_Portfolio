@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
-import { BASE, mediaUrl, telHref, useSite, waHref } from "../lib/api";
+import { BASE, mediaUrl, telHref, useSite } from "../lib/api";
 import { useTitle } from "../lib/hooks";
 import { CopyEmail, Magnetic, PageHead, Reveal, SiteFooter, SocialLinks, Availability } from "../components/site/Bits";
-import { Marquee } from "./Work";
 
 export function Row({ label, children, i }) {
   return (
@@ -13,14 +12,12 @@ export function Row({ label, children, i }) {
   );
 }
 
-export function Actions({ site, interview = true }) {
+export function Actions({ site }) {
   return (
     <div className="flex flex-wrap gap-3">
-      {site.resume_media_id && <Magnetic><a href={`${BASE}/api/resume`} className="btn btn-solid" data-testid="download-resume-btn">Download Resume ↓</a></Magnetic>}
-      <Magnetic><Link to="/work" className="btn btn-ghost" data-testid="explore-work-btn">Explore My Work ↗</Link></Magnetic>
-      <Magnetic><a href={`mailto:${site.email}`} className="btn btn-ghost" data-testid="email-me-btn">Email Me</a></Magnetic>
-      <Magnetic><a href={waHref(site.whatsapp, "Hi Nithish, I came across your portfolio.")} target="_blank" rel="noreferrer" className="btn btn-ghost" data-testid="whatsapp-me-btn">WhatsApp Me</a></Magnetic>
-      {interview && <Magnetic><Link to="/contact?type=Interview%20invitation" className="btn btn-ghost" data-testid="interview-enquiry-btn">Interview Enquiry</Link></Magnetic>}
+      <Magnetic><Link to="/work" className="btn btn-solid" data-testid="explore-work-btn">Explore My Work ↗</Link></Magnetic>
+      {site.resume_media_id && <Magnetic><a href={`${BASE}/api/resume`} className="btn btn-ghost" data-testid="download-resume-btn">Download Résumé ↓</a></Magnetic>}
+      <Magnetic><Link to="/contact" className="btn btn-ghost" data-testid="lets-talk-btn">Let’s Talk</Link></Magnetic>
     </div>
   );
 }
@@ -33,7 +30,7 @@ export default function About() {
   let i = 0;
   return (
     <div data-testid="about-page">
-      <PageHead index="03" label="About" title={(a.headline || "Behind the pixels.").replace(/\.$/, '<span style="color:var(--accent)">.</span>')} />
+      <PageHead index="02" label="About" title={(a.headline || "Behind the pixels.").replace(/\.$/, '<span style="color:var(--accent)">.</span>')} />
       <section className="mx grid grid-cols-12 gap-6 pb-20">
         <div className="col-span-12 md:col-span-5">
           {portrait ? (
@@ -49,13 +46,13 @@ export default function About() {
         <div className="col-span-12 md:col-span-6 md:col-start-7 flex flex-col justify-end">
           <Availability className="mb-8" />
           {(a.intro || []).map((t, k) => (
-            <Reveal key={k} delay={k * 0.1}><p className={k === 0 ? "font-serif text-[clamp(1.6rem,2.8vw,2.5rem)] leading-[1.12]" : "text-lg leading-relaxed text-mute mt-8"}>{t}</p></Reveal>
+            <Reveal key={k} delay={k * 0.08}><p className={k === 0 ? "font-serif text-[clamp(1.6rem,2.6vw,2.35rem)] leading-[1.15]" : "text-[17px] md:text-lg leading-[1.65] text-mute mt-6 max-w-[60ch]"}>{t}</p></Reveal>
           ))}
           <div className="mt-10"><Actions site={site} /></div>
         </div>
       </section>
-      <Marquee />
       <section className="mx">
+        {site.competencies?.length > 0 && <Row label="Creative capabilities" i={++i}><ul className="flex flex-wrap gap-2">{site.competencies.map((c) => <li key={c} className="border border-line px-3.5 py-2 text-[15px]">{c}</li>)}</ul></Row>}
         {a.approach && <Row label="Creative approach" i={++i}><p className="text-xl leading-relaxed whitespace-pre-line">{a.approach}</p></Row>}
         {site.experience_list?.length > 0 && (
           <Row label="Experience" i={++i}>

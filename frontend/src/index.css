@@ -39,16 +39,18 @@ img { user-select: none; -webkit-user-drag: none; }
 
 .mx { padding-left: var(--mx); padding-right: var(--mx); }
 .font-display { font-feature-settings: "ss01", "ss04"; }
-.meta { font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.meta { font-family: Manrope, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: .005em; line-height: 1.45; }
 .rule { border-top: 1px solid var(--line); }
 .tnum { font-variant-numeric: tabular-nums; }
-.h-display { font-family: "Space Grotesk", sans-serif; font-weight: 600; letter-spacing: -0.045em; line-height: .86; }
-.h-page { font-family: "Space Grotesk", sans-serif; font-weight: 600; letter-spacing: -0.045em; line-height: .88; font-size: clamp(3.25rem, 11vw, 11rem); }
-.h-sec { font-family: "Space Grotesk", sans-serif; font-weight: 500; letter-spacing: -0.03em; line-height: 1; font-size: clamp(1.75rem, 4vw, 3.5rem); }
+.h-display { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -0.055em; line-height: .9; font-kerning: normal; }
+.h-page { font-family: "Space Grotesk", sans-serif; font-weight: 700; letter-spacing: -0.045em; line-height: 1; font-size: clamp(2.75rem, 8vw, 7.5rem); text-wrap: balance; }
+.h-sec { font-family: "Space Grotesk", sans-serif; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; font-size: clamp(1.75rem, 3.6vw, 3.25rem); text-wrap: balance; }
+.p-title { font-family: "Space Grotesk", sans-serif; font-weight: 600; font-size: clamp(1.125rem, 1.6vw, 1.375rem); letter-spacing: -0.02em; line-height: 1.2; }
+p { text-wrap: pretty; }
 
 /* hero masked reveal */
 .hero-name { font-size: 15vw; }
-@media (min-width: 768px) { .hero-name { font-size: clamp(3rem, min(14.2vw, 26svh), 19rem); } }
+@media (min-width: 768px) { .hero-name { font-size: clamp(3rem, min(12.4vw, 22.5svh), 16.5rem); } }
 .mask { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.16em; }
 .ch { display: inline-block; will-change: transform, font-variation-settings; transform: translateY(108%); animation: rise 1s var(--ease) forwards; }
 @keyframes rise { to { transform: translateY(0); } }
@@ -61,7 +63,7 @@ img { user-select: none; -webkit-user-drag: none; }
 .ulink { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--ease); }
 .ulink:hover, .ulink[aria-current="page"] { background-size: 100% 1px; }
 
-.btn { display: inline-flex; align-items: center; gap: .6rem; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 1rem 1.4rem; border: 1px solid var(--fg); transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; gap: .55rem; font-family: Manrope, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0; padding: .85rem 1.35rem; line-height: 1.2; border: 1px solid var(--fg); transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); white-space: nowrap; }
 .btn-solid { background: var(--fg); color: var(--bg); }
 .btn-solid:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn-ghost:hover { background: var(--fg); color: var(--bg); }
@@ -87,7 +89,7 @@ select.field option { background: var(--bg); color: var(--fg); }
 /* admin */
 .a-input { width: 100%; background: var(--bg); border: 1px solid var(--line); padding: .55rem .7rem; font-size: 14px; color: var(--fg); outline: none; border-radius: 0; }
 .a-input:focus { border-color: var(--accent); }
-.a-label { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .35rem; }
+.a-label { display: block; font-family: Manrope, sans-serif; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: .35rem; }
 .a-btn { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem .8rem; font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); transition: border-color .2s, background-color .2s; white-space: nowrap; }
 .a-btn:hover { border-color: var(--fg); }
 .a-btn-p { background: var(--fg); color: var(--bg); border-color: var(--fg); }

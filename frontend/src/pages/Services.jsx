@@ -2,22 +2,25 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
-import { api, useSite } from "../lib/api";
+import { api, mediaUrl, useProjects, useSite } from "../lib/api";
 import { useTitle } from "../lib/hooks";
 import { PageHead, SiteFooter } from "../components/site/Bits";
 
 export default function Services() {
   const { categories } = useSite();
+  const { projects, media } = useProjects();
   const [items, setItems] = useState([]);
   const [open, setOpen] = useState(0);
   useTitle("Services", "Brand identity, logo design, advertising campaigns, social media, motion graphics, video editing, DOOH and 3D anamorphic advertising.");
   useEffect(() => { api.get("/services").then((r) => setItems(Array.isArray(r.data) ? r.data : [])).catch(() => {}); }, []);
   return (
     <div data-testid="services-page">
-      <PageHead index="04" label="Services" title={'What I<br/>make<span style="color:var(--accent)">.</span>'} sub="From a single mark to a screen the size of a building." />
+      <PageHead index="03" label="Services" title={'What I make<span style="color:var(--accent)">.</span>'} sub="From a single mark to a screen the size of a building." />
       <section className="mx pb-10">
         {items.map((s, i) => {
           const rel = categories.filter((c) => (s.category_slugs || []).includes(c.slug));
+          const relIds = rel.map((c) => c.id);
+          const work = projects.filter((p) => !p.locked && (p.category_ids || []).some((id) => relIds.includes(id))).slice(0, 4);
           const isOpen = open === i;
           return (
             <div key={s.id} className="border-t border-line last:border-b">
@@ -38,8 +41,18 @@ export default function Services() {
                       </div>
                       <div className="col-span-12 md:col-span-3 flex flex-col gap-3 md:items-end">
                         {rel.map((c) => <Link key={c.id} to={`/work/${c.slug}`} className="meta ulink">See {c.name} ↗</Link>)}
-                        <Link to={`/contact?project=${encodeURIComponent(s.title)}`} className="btn btn-solid mt-2" data-testid={`service-enquire-${i}`}>Enquire ↗</Link>
+                        <Link to={`/contact?service=${encodeURIComponent(s.title)}`} className="btn btn-solid mt-2" data-testid={`service-enquire-${i}`}>Enquire ↗</Link>
                       </div>
+                      {work.length > 0 && (
+                        <div className="col-span-12 md:col-start-2 md:col-span-11 grid grid-cols-2 sm:grid-cols-4 gap-4 mt-4">
+                          {work.map((p) => (
+                            <Link key={p.id} to={`/project/${p.slug}`} className="group" data-testid={`service-project-${p.slug}`}>
+                              <div className="aspect-[4/3] bg-surface overflow-hidden">{media[p.cover_media_id] && <img src={mediaUrl(media[p.cover_media_id], "thumb")} alt={p.title} loading="lazy" className="w-full h-full object-contain transition-transform duration-700 ease-cine group-hover:scale-[1.04]" />}</div>
+                              <p className="text-[14px] font-medium mt-2 group-hover:text-signal transition-colors">{p.title}</p>
+                            </Link>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </motion.div>
                 )}

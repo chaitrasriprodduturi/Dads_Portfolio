@@ -72,13 +72,13 @@ export function SocialLinks({ className = "", withContact = true }) {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ cta = true }) {
   const { site } = useSite();
   return (
     <footer className="mx pt-24 pb-8" data-testid="site-footer">
-      <div className="rule pt-10 grid grid-cols-12 gap-6">
+      {cta && <div className="rule pt-10 grid grid-cols-12 gap-6">
         <div className="col-span-12 md:col-span-7">
-          <p className="meta text-mute mb-4">Have something in mind?</p>
+          <p className="text-[14px] font-medium text-mute mb-4">Have something in mind?</p>
           <Link to="/contact" className="group inline-flex items-start gap-3 font-display font-semibold tracking-[-0.04em] leading-[.9]" style={{ fontSize: "clamp(2.5rem, 7vw, 6rem)" }} data-testid="footer-contact-link" data-cursor="Talk">
             <span>Let’s talk<span className="text-signal">.</span></span><ArrowUpRight className="mt-2 transition-transform duration-500 group-hover:rotate-45" size={36} />
           </Link>
@@ -88,8 +88,8 @@ export function SiteFooter() {
           <a href={telHref(site.phone)} className="ulink" data-testid="footer-phone">{site.phone}</a>
           <SocialLinks className="md:justify-end" />
         </div>
-      </div>
-      <div className="mt-14 flex flex-wrap justify-between gap-3 text-mute">
+      </div>}
+      <div className={`${cta ? "mt-14" : "rule pt-6"} flex flex-wrap justify-between gap-3 text-mute`}>
         <span className="meta">© {new Date().getFullYear()} {site.full_name}</span>
         <span className="meta">{site.footer?.note || "From pixels to public spaces."}</span>
         <LocalTime />

@@ -531,6 +531,9 @@ async def get_project(slug: str, req: Request):
     if locked:
         return {"project": {**summary(p), "locked": True}, "media": {}, "related": [], "prev": None, "next": None}
     allp = await published_projects()
+    same = [x for x in allp if set(x.get("category_ids", [])) & set(p.get("category_ids", []))]
+    if len(same) > 1:
+        allp = same
     idx = next((i for i, x in enumerate(allp) if x["id"] == p["id"]), None)
     prev = summary(allp[idx - 1]) if idx is not None and len(allp) > 1 else None
     nxt = summary(allp[(idx + 1) % len(allp)]) if idx is not None and len(allp) > 1 else None
@@ -752,6 +755,8 @@ class EnquiryIn(BaseModel):
     budget: str = Field("", max_length=60)
     description: str = Field(min_length=10, max_length=5000)
     timeline: str = Field("", max_length=100)
+    position: str = Field("", max_length=120)
+    work_location: str = Field("", max_length=120)
     website: str = ""
     elapsed_ms: int = 0
 
@@ -763,7 +768,7 @@ async def notify_enquiry(enq: dict):
         return
     rows = "".join(f'<tr><td style="padding:6px 12px 6px 0;color:#737373;font-size:12px;text-transform:uppercase;letter-spacing:1px">{escape(k)}</td><td style="padding:6px 0;color:#141414;font-size:14px">{escape(str(v) or "—")}</td></tr>'
                    for k, v in [("Name", enq["name"]), ("Email", enq["email"]), ("Company", enq["company"]), ("Type", enq["enquiry_type"]),
-                                ("Project", enq["project_type"]), ("Budget", enq["budget"]), ("Timeline", enq["timeline"])])
+                                ("Project", enq["project_type"]), ("Position", enq.get("position", "")), ("Location", enq.get("work_location", "")), ("Budget", enq["budget"]), ("Timeline", enq["timeline"])])
     html = (f'<table role="presentation" width="100%" style="background:#F5F4F0"><tr><td style="padding:32px;font-family:Arial,sans-serif">'
             f'<p style="font-size:22px;font-weight:bold;color:#141414;margin:0 0 16px">New enquiry<span style="color:#FF4D00">.</span></p>'
             f'<table role="presentation">{rows}</table><p style="font-size:14px;color:#141414;line-height:1.6;white-space:pre-wrap;border-top:1px solid #D8D4CC;padding-top:16px">{escape(enq["description"])}</p>'
@@ -866,7 +871,7 @@ async def export():
 async def sitemap(req: Request):
     host = req.headers.get("x-forwarded-host") or req.headers.get("host")
     base = f"https://{host}"
-    urls = ["/", "/work", "/about", "/services", "/recruiter", "/contact"]
+    urls = ["/", "/work", "/about", "/services", "/contact"]
     urls += [f"/work/{c['slug']}" for c in await public_categories()]
     urls += [f"/project/{p['slug']}" for p in await published_projects({"visibility": "public"})]
     body = "".join(f"<url><loc>{base}{escape(u)}</loc></url>" for u in urls)

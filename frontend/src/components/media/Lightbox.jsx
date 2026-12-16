@@ -25,9 +25,19 @@ export function Lightbox({ items, index = 0, onClose, onIndex }) {
   const swipe = useSwipe(() => z === 1 && go(1), () => z === 1 && go(-1));
   const it = items[i] || {};
   const zoomed = z > 1;
-  const onDown = (e) => { swipe.onPointerDown(e); if (zoomed) drag.current = { x: e.clientX - pan.x, y: e.clientY - pan.y }; };
-  const onMove = (e) => { if (drag.current) setPan({ x: e.clientX - drag.current.x, y: e.clientY - drag.current.y }); };
-  const onUp = (e) => { drag.current = null; swipe.onPointerUp(e); };
+  const pts = useRef(new Map());
+  const pinch = useRef(null);
+  const onDown = (e) => {
+    pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.current.size === 2) { const [a, b] = [...pts.current.values()]; pinch.current = { d: Math.hypot(a.x - b.x, a.y - b.y), z }; drag.current = null; return; }
+    swipe.onPointerDown(e); if (zoomed) drag.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
+  };
+  const onMove = (e) => {
+    if (pts.current.has(e.pointerId)) pts.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch.current && pts.current.size === 2) { const [a, b] = [...pts.current.values()]; const nz = Math.min(6, Math.max(1, pinch.current.z * (Math.hypot(a.x - b.x, a.y - b.y) / pinch.current.d))); setZ(nz); if (nz === 1) setPan({ x: 0, y: 0 }); return; }
+    if (drag.current) setPan({ x: e.clientX - drag.current.x, y: e.clientY - drag.current.y });
+  };
+  const onUp = (e) => { pts.current.delete(e.pointerId); if (pinch.current) { if (pts.current.size < 2) pinch.current = null; return; } drag.current = null; swipe.onPointerUp(e); };
   const wheel = (e) => setZ((v) => { const nz = Math.min(6, Math.max(1, v - e.deltaY * 0.002)); if (nz === 1) setPan({ x: 0, y: 0 }); return nz; });
   const fs = () => (document.fullscreenElement ? document.exitFullscreen() : root.current?.requestFullscreen?.());
 
@@ -44,7 +54,7 @@ export function Lightbox({ items, index = 0, onClose, onIndex }) {
           <button className="w-10 h-10 grid place-items-center hover:text-signal" onClick={onClose} aria-label="Close viewer" data-testid="lightbox-close"><X size={18} /></button>
         </div>
       </div>
-      <div className="relative flex-1 overflow-hidden touch-none select-none" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerLeave={() => { drag.current = null; }}
+      <div className="relative flex-1 overflow-hidden touch-none select-none" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onPointerLeave={() => { drag.current = null; }}
         onWheel={wheel} onDoubleClick={() => { setZ(zoomed ? 1 : 2.5); setPan({ x: 0, y: 0 }); }} data-cursor={zoomed ? "Drag" : "Zoom"} style={{ cursor: zoomed ? "grab" : "zoom-in" }}>
         <img key={i} src={zoomed && it.hd ? it.hd : it.src} alt={it.alt || ""} draggable={false}
           className="absolute inset-0 m-auto max-w-[calc(100%-2rem)] max-h-[calc(100%-1rem)] object-contain transition-transform duration-200 ease-out"

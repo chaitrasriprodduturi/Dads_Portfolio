@@ -6,9 +6,9 @@ import { api, errMsg, mediaUrl, useSite } from "../lib/api";
 import { useCopy, useTitle } from "../lib/hooks";
 import { Empty, Reveal, SiteFooter } from "../components/site/Bits";
 import { Blocks } from "../components/media/Blocks";
-import { Img } from "../components/media/Img";
+import { Img, resLabel } from "../components/media/Img";
 
-const SECTIONS = [["brief", "Creative brief"], ["challenge", "Challenge"], ["research", "Research"], ["concept", "Concept development"], ["workflow", "Creative workflow"], ["solution", "Design solution"], ["results", "Verified results"]];
+const SECTIONS = [["brief", "Creative brief"], ["direction", "Creative direction"], ["challenge", "Challenge"], ["research", "Research"], ["concept", "Concept development"], ["process", "Design process"], ["workflow", "Creative workflow"], ["solution", "Design solution"], ["execution", "Final execution"], ["application", "Real-world application"], ["results", "Results"], ["credits", "Credits"]];
 
 function Locked({ p, onUnlock }) {
   const [pw, setPw] = useState("");
@@ -75,8 +75,10 @@ export default function Project() {
 
   const media = data.media || {};
   const cats = (p.category_ids || []).map((id) => categories.find((c) => c.id === id)).filter(Boolean);
-  const dark = p.template === "cinema";
-  const meta = [["Client", p.client], ["Year", p.year], ["Category", cats.map((c) => c.name).join(", ")], ["Subcategory", p.subcategory], ["Industry", p.industry], ["Role", p.role], ["Duration", p.duration], ["Type", p.project_type], ["Software", (p.software || []).join(", ")]].filter(([, v]) => v);
+  const dark = ["cinema", "screens"].includes(p.template);
+  const full = p.template === "fullscreen";
+  const cover = media[p.cover_media_id];
+  const meta = [["Client", p.client], ["Year", p.year], ["Category", cats.map((c) => c.name).join(", ")], ["Industry", p.industry], ["Role", p.role], ["Duration", p.duration], ["Deliverables", Array.isArray(p.deliverables) ? p.deliverables.join(", ") : p.deliverables], ["Software", (p.software || []).join(", ")], ["Screen format", p.template === "screens" && cover?.width ? resLabel(cover) : ""]].filter(([, v]) => v);
   const sections = SECTIONS.filter(([k]) => p[k]);
   const share = async () => { if (navigator.share) { try { await navigator.share({ title: p.title, url: window.location.href }); } catch { /* cancelled */ } } else copy(window.location.href, "Project link copied"); };
   const back = () => (window.history.length > 2 ? nav(-1) : nav("/work"));
@@ -94,7 +96,7 @@ export default function Project() {
           </div>
         </div>
         {p.status !== "published" && <p className="meta mt-6 text-signal">Preview — this project is a draft</p>}
-        <h1 className="font-display font-semibold tracking-[-0.045em] leading-[.9] mt-12 md:mt-16 max-w-[16ch]" style={{ fontSize: "clamp(2.75rem, 8vw, 8rem)" }} data-testid="project-title">
+        <h1 className="h-display mt-12 md:mt-16 max-w-[18ch]" style={{ fontSize: "clamp(2.5rem, 6.5vw, 6.5rem)", lineHeight: 0.95 }} data-testid="project-title">
           <span className="mask"><span className="ch" style={{ animationDelay: ".05s" }}>{p.title}<span className="text-signal">.</span></span></span>
         </h1>
         <div className="grid grid-cols-12 gap-6 mt-12 pb-12 border-b border-line">
@@ -118,7 +120,7 @@ export default function Project() {
         </section>
       )}
 
-      <section className="mx mt-16 md:mt-24"><Blocks blocks={p.blocks} media={media} /></section>
+      <section className={full ? "mt-10 md:mt-14 [&_.space-y-16>*]:!mt-2 md:[&_.space-y-16>*]:!mt-3" : "mx mt-16 md:mt-24"}><Blocks blocks={p.blocks} media={media} /></section>
 
       <nav className="mx mt-24 grid md:grid-cols-2 border-t border-line" aria-label="More projects">
         <Adjacent label="Previous" p={data.prev} media={media} />

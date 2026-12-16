@@ -8,7 +8,7 @@ import { Area, Field, Input, ListEditor, Tags } from "./ui";
 import { MediaPicker } from "./MediaLibrary";
 import { PageTitle } from "./AdminApp";
 
-const TABS = ["Profile", "Homepage", "About", "Recruiter", "Categories", "Services", "Brand & SEO", "Notifications", "Security"];
+const TABS = ["Profile", "Homepage", "About", "Categories", "Services", "Brand & SEO", "Notifications", "Security"];
 const PRESENTATIONS = ["gallery", "logos", "posters", "social", "publications", "screens", "cinema", "motion", "case"];
 
 function Categories() {

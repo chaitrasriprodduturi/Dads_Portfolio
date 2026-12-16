@@ -7,7 +7,7 @@ import { Thumb } from "../components/media/Img";
 import { Area, Field, Input, ListEditor, Tags, useSortable } from "./ui";
 import { MediaPicker } from "./MediaLibrary";
 
-const TEMPLATES = [["gallery", "Minimal artwork gallery"], ["case", "Detailed case study"], ["brand", "Brand identity presentation"], ["poster", "Poster exhibition"], ["video", "Video presentation"], ["publication", "Interactive publication"], ["campaign", "Advertising campaign"], ["compare", "Before-and-after comparison"], ["mixed", "Mixed-media presentation"], ["cinema", "Cinema (dark screening room)"]];
+const TEMPLATES = [["gallery", "Simple gallery"], ["case", "Detailed case study"], ["fullscreen", "Fullscreen media"], ["screens", "DOOH / 3D screen showcase (dark)"], ["cinema", "Cinema (dark screening room)"]];
 const BLOCKS = {
   heading: ["Heading", { text: "", eyebrow: "" }], text: ["Rich text", { text: "" }], image: ["Image", { media_id: null, caption: "", size: "full" }],
   gallery: ["Image gallery", { media_ids: [], layout: "masonry" }], carousel: ["Carousel", { media_ids: [] }], video: ["Video", { media_id: null, url: "", cinema: false, caption: "" }],
@@ -134,9 +134,10 @@ export default function Editor() {
             <Field label="Short description" className="sm:col-span-2"><Area rows={2} value={p.description} onChange={set("description")} /></Field>
             {[["client", "Client"], ["year", "Year"], ["industry", "Industry"], ["duration", "Project duration"], ["role", "My role"], ["project_type", "Project type"], ["subcategory", "Subcategory"]].map(([k, l]) => <Field key={k} label={l}><Input value={p[k]} onChange={set(k)} data-testid={`editor-${k}`} /></Field>)}
             <Field label="Software used"><Tags value={p.software} onChange={set("software")} placeholder="Photoshop, Illustrator" /></Field>
+            <Field label="Deliverables"><Tags value={Array.isArray(p.deliverables) ? p.deliverables : []} onChange={set("deliverables")} placeholder="Logo, Poster, Social posts" /></Field>
           </section>
           <details className="border border-line p-4"><summary className="cursor-pointer a-label !mb-0">Case study text (sections hide when empty)</summary>
-            <div className="grid gap-4 mt-4">{[["brief", "Creative brief"], ["challenge", "Challenge"], ["research", "Research"], ["concept", "Concept development"], ["workflow", "Creative workflow"], ["solution", "Design solution"], ["results", "Verified results (real data only)"]].map(([k, l]) => <Field key={k} label={l}><Area rows={3} value={p[k]} onChange={set(k)} /></Field>)}</div>
+            <div className="grid gap-4 mt-4">{[["brief", "Creative brief"], ["direction", "Creative direction"], ["challenge", "Challenge"], ["research", "Research"], ["concept", "Concept development"], ["process", "Design process"], ["workflow", "Creative workflow"], ["solution", "Design solution"], ["execution", "Final execution"], ["application", "Real-world application"], ["results", "Results (real data only)"], ["credits", "Credits"]].map(([k, l]) => <Field key={k} label={l}><Area rows={3} value={p[k]} onChange={set(k)} /></Field>)}</div>
           </details>
           <section>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3"><h2 className="a-label !mb-0">Content blocks — drag to reorder</h2>
@@ -161,11 +162,10 @@ export default function Editor() {
           </section>
         </div>
         <aside className="space-y-5 xl:sticky xl:top-24 self-start">
-          <Field label="Cover / thumbnail"><MediaSlot id={p.cover_media_id} media={media} onChange={set("cover_media_id")} pick={pick} label="Choose cover" /></Field>
+          <Field label="Cover / thumbnail (also the video poster in galleries)"><MediaSlot id={p.cover_media_id} media={media} onChange={set("cover_media_id")} pick={pick} label="Choose cover" /></Field>
           <Field label="Presentation template"><select className="a-input" value={p.template} onChange={(e) => set("template")(e.target.value)} data-testid="editor-template">{TEMPLATES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></Field>
           <Field label="Visibility"><select className="a-input" value={p.visibility} onChange={(e) => set("visibility")(e.target.value)} data-testid="editor-visibility"><option value="public">Public</option><option value="unlisted">Unlisted (link only)</option><option value="private">Password protected</option></select></Field>
           {p.visibility === "private" && <Field label={p.has_password ? "New password (leave blank to keep)" : "Project password"}><input className="a-input" type="password" value={password} onChange={(e) => setPassword(e.target.value)} data-testid="editor-password" /></Field>}
-          <label className="flex gap-2 text-sm"><input type="checkbox" checked={!!p.recruiter} onChange={(e) => set("recruiter")(e.target.checked)} />Feature on recruiter page</label>
           <div><p className="a-label">Categories</p><div className="flex flex-wrap gap-1.5">{cats.map((c) => { const on = (p.category_ids || []).includes(c.id); return <button key={c.id} type="button" onClick={() => set("category_ids")(on ? p.category_ids.filter((x) => x !== c.id) : [...(p.category_ids || []), c.id])} className={`text-xs px-2 py-1 border ${on ? "bg-ink text-paper border-ink" : "border-line"}`}>{c.name}</button>; })}</div></div>
           <Field label="SEO description"><Area rows={2} value={p.seo_description} onChange={set("seo_description")} /></Field>
           <Field label="URL slug"><Input value={p.slug} onChange={set("slug")} placeholder="auto from title" /></Field>
