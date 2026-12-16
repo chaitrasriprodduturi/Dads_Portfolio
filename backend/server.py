@@ -537,6 +537,8 @@ async def get_project(slug: str, req: Request):
     idx = next((i for i, x in enumerate(allp) if x["id"] == p["id"]), None)
     prev = summary(allp[idx - 1]) if idx is not None and len(allp) > 1 else None
     nxt = summary(allp[(idx + 1) % len(allp)]) if idx is not None and len(allp) > 1 else None
+    if prev and nxt and prev["id"] == nxt["id"]:
+        prev = None
     related = [summary(x) for x in allp if x["id"] != p["id"] and set(x.get("category_ids", [])) & set(p.get("category_ids", [])) and x.get("visibility") != "private"][:3]
     ids = collect_media_ids(p) + [r["cover_media_id"] for r in related if r.get("cover_media_id")]
     for x in (prev, nxt):

@@ -6,6 +6,7 @@ import { api, errMsg } from "../lib/api";
 import { Thumb } from "../components/media/Img";
 import { Area, Field, Input, ListEditor, Tags, useSortable } from "./ui";
 import { MediaPicker } from "./MediaLibrary";
+import { CaseEditor } from "./CaseEditor";
 
 const TEMPLATES = [["gallery", "Simple gallery"], ["case", "Detailed case study"], ["fullscreen", "Fullscreen media"], ["screens", "DOOH / 3D screen showcase (dark)"], ["cinema", "Cinema (dark screening room)"]];
 const BLOCKS = {
@@ -16,7 +17,7 @@ const BLOCKS = {
   process: ["Process stages", { items: [] }], timeline: ["Process timeline", { items: [] }], divider: ["Divider", {}], spacer: ["Spacing", { size: "m" }],
 };
 const uid = () => Math.random().toString(36).slice(2, 12);
-const EMPTY = { title: "", client: "", year: "", category_ids: [], subcategory: "", industry: "", duration: "", role: "", project_type: "", description: "", brief: "", challenge: "", research: "", concept: "", workflow: "", solution: "", results: "", software: [], template: "gallery", cover_media_id: null, blocks: [], status: "draft", visibility: "public", recruiter: false, seo_description: "", show_locked_cover: false };
+const EMPTY = { title: "", client: "", year: "", category_ids: [], subcategory: "", industry: "", duration: "", role: "", project_type: "", description: "", brief: "", challenge: "", research: "", concept: "", workflow: "", solution: "", results: "", deliverables: "", case: null, software: [], template: "gallery", cover_media_id: null, blocks: [], status: "draft", visibility: "public", recruiter: false, seo_description: "", show_locked_cover: false };
 
 function MediaList({ ids = [], media, onChange, pick, kinds }) {
   const drag = useSortable(ids, onChange);
@@ -131,12 +132,12 @@ export default function Editor() {
         <div className="space-y-8 min-w-0">
           <section className="grid sm:grid-cols-2 gap-4">
             <Field label="Title" className="sm:col-span-2"><Input value={p.title} onChange={set("title")} data-testid="editor-title" /></Field>
-            <Field label="Short description" className="sm:col-span-2"><Area rows={2} value={p.description} onChange={set("description")} /></Field>
-            {[["client", "Client"], ["year", "Year"], ["industry", "Industry"], ["duration", "Project duration"], ["role", "My role"], ["project_type", "Project type"], ["subcategory", "Subcategory"]].map(([k, l]) => <Field key={k} label={l}><Input value={p[k]} onChange={set(k)} data-testid={`editor-${k}`} /></Field>)}
+            <Field label="Project overview" className="sm:col-span-2"><Area rows={3} value={p.description} onChange={set("description")} data-testid="editor-overview" /></Field>
+            {[["client", "Brand"], ["deliverables", "Deliverable"], ["year", "Year"], ["industry", "Industry"], ["duration", "Project duration"], ["role", "My role"], ["project_type", "Project type"], ["subcategory", "Subcategory"]].map(([k, l]) => <Field key={k} label={l}><Input value={Array.isArray(p[k]) ? p[k].join(", ") : p[k]} onChange={set(k)} data-testid={`editor-${k}`} /></Field>)}
             <Field label="Software used"><Tags value={p.software} onChange={set("software")} placeholder="Photoshop, Illustrator" /></Field>
-            <Field label="Deliverables"><Tags value={Array.isArray(p.deliverables) ? p.deliverables : []} onChange={set("deliverables")} placeholder="Logo, Poster, Social posts" /></Field>
           </section>
-          <details className="border border-line p-4"><summary className="cursor-pointer a-label !mb-0">Case study text (sections hide when empty)</summary>
+          <CaseEditor value={p.case} onChange={set("case")} />
+          <details className="border border-line p-4"><summary className="cursor-pointer a-label !mb-0">Additional long-form sections (optional)</summary>
             <div className="grid gap-4 mt-4">{[["brief", "Creative brief"], ["direction", "Creative direction"], ["challenge", "Challenge"], ["research", "Research"], ["concept", "Concept development"], ["process", "Design process"], ["workflow", "Creative workflow"], ["solution", "Design solution"], ["execution", "Final execution"], ["application", "Real-world application"], ["results", "Results (real data only)"], ["credits", "Credits"]].map(([k, l]) => <Field key={k} label={l}><Area rows={3} value={p[k]} onChange={set(k)} /></Field>)}</div>
           </details>
           <section>

@@ -186,6 +186,7 @@ export function Browser({ projects, media, categories, lockCategory, loading }) 
     return l;
   }, [scoped, q, client, year, sw, sub, sort]); // eslint-disable-line react-hooks/exhaustive-deps
   useScrollRestore(window.location.pathname + window.location.search, !loading);
+  useEffect(() => { sessionStorage.setItem("np-last-work", window.location.pathname + window.location.search); }, [sp]);
   useKey((e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || immersive !== null) return;
     const k = e.key.toLowerCase();

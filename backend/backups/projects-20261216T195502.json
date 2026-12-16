@@ -1,0 +1,1886 @@
+[
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "49ffd3f4ed094701b867ea58d3add5b2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "48e3d463cac6464ab3241e792a9dd7fb",
+  "blocks": [
+   {
+    "id": "74db2cdd663d4130836c2248a8a4fd24",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "48e3d463cac6464ab3241e792a9dd7fb",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Weed Shiva",
+  "slug": "weed-shiva",
+  "published_at": "2026-12-16T16:55:22.378337+00:00",
+  "updated_at": "2026-12-16T16:55:22.378343+00:00",
+  "id": "2c7500b60df74c53994b32f2adebd14d",
+  "created_at": "2026-12-16T16:55:22.378349+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "49ffd3f4ed094701b867ea58d3add5b2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "72da2c31c8774cf8a12f22ac918f54ce",
+  "blocks": [
+   {
+    "id": "062d3d9177f74cd0a0a004b57bf4c97b",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "72da2c31c8774cf8a12f22ac918f54ce",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Black Baby",
+  "slug": "black-baby",
+  "published_at": "2026-12-16T16:55:23.653866+00:00",
+  "updated_at": "2026-12-16T16:55:23.653873+00:00",
+  "id": "584cc2800647428ca0a8ebecd8d4312a",
+  "created_at": "2026-12-16T16:55:23.653880+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "e9c1c522a11c4f98926e4191501a753f"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "5cb5b6397aee4acca73360905f71cae3",
+  "blocks": [
+   {
+    "id": "41d01d88eb6b45f7869d7fc768b978ae",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "5cb5b6397aee4acca73360905f71cae3",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Backdrop",
+  "slug": "backdrop",
+  "published_at": "2026-12-16T16:55:25.491648+00:00",
+  "updated_at": "2026-12-16T16:55:25.491653+00:00",
+  "id": "70fce1722229441697f661cc6e0327b0",
+  "created_at": "2026-12-16T16:55:25.491659+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "6203f462e73b407995a79fd3dadcf2cc"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "e1173731b603460d801c2238c06bdf4c",
+  "blocks": [
+   {
+    "id": "1bc9547ef4e842df8febbd425e65427c",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "e1173731b603460d801c2238c06bdf4c",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Artboard 2",
+  "slug": "artboard-2",
+  "published_at": "2026-12-16T16:55:26.699663+00:00",
+  "updated_at": "2026-12-16T16:55:26.699668+00:00",
+  "id": "3114894fbb8a48629bfe702984521241",
+  "created_at": "2026-12-16T16:55:26.699674+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "6203f462e73b407995a79fd3dadcf2cc"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "60f5c141096a4c4cab9c781acfd3b4e4",
+  "blocks": [
+   {
+    "id": "54a78c49dfb746b0bf622c673e0b832b",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "60f5c141096a4c4cab9c781acfd3b4e4",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Wow Mom Logo",
+  "slug": "wow-mom-logo",
+  "published_at": "2026-12-16T16:55:28.340647+00:00",
+  "updated_at": "2026-12-16T16:55:28.340653+00:00",
+  "id": "f73660b8a34146908b20b8d0d2decad7",
+  "created_at": "2026-12-16T16:55:28.340658+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "6203f462e73b407995a79fd3dadcf2cc"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "50d986508a7d434c8b9ad15e0aefb606",
+  "blocks": [
+   {
+    "id": "0813c022b0944372a02c91295de21731",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "50d986508a7d434c8b9ad15e0aefb606",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Aabharan Logo Mockup",
+  "slug": "aabharan-logo-mockup",
+  "published_at": "2026-12-16T16:55:29.615072+00:00",
+  "updated_at": "2026-12-16T16:55:29.615080+00:00",
+  "id": "4d915404f72d4bc69e07caa0c33b4c87",
+  "created_at": "2026-12-16T16:55:29.615086+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "6203f462e73b407995a79fd3dadcf2cc"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "3c7caeeadb3b46028f75b3f488c1e749",
+  "blocks": [
+   {
+    "id": "1575c5ec911945988a945d3510bc286d",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "3c7caeeadb3b46028f75b3f488c1e749",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Super Request Logo",
+  "slug": "super-request-logo",
+  "published_at": "2026-12-16T16:55:30.316659+00:00",
+  "updated_at": "2026-12-16T16:55:30.316665+00:00",
+  "id": "ce6275f1a22946e8abaf3c2f83bda6ba",
+  "created_at": "2026-12-16T16:55:30.316670+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "ed7f987d42c94cbfb77dfd53fb51e69a"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "054596118f7c4fbb9e1cb3094513344d",
+  "blocks": [
+   {
+    "id": "d6f0ae7e49ea41019fb00ff7ac24b97c",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "054596118f7c4fbb9e1cb3094513344d",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Dune Drops Package Mockup",
+  "slug": "dune-drops-package-mockup",
+  "published_at": "2026-12-16T16:55:32.080448+00:00",
+  "updated_at": "2026-12-16T16:55:32.080455+00:00",
+  "id": "8e9b2b9dcc1f463c9bcfcdac408758c5",
+  "created_at": "2026-12-16T16:55:32.080461+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "4b590c33b58645748273ee8cb3734612"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "5df9d95ab2154ae1a2c3d7a0eaa18f0a",
+  "blocks": [
+   {
+    "id": "55f670cf560843f89af9adbcb3b4f673",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "5df9d95ab2154ae1a2c3d7a0eaa18f0a",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Dangler Blueberry",
+  "slug": "dangler-blueberry",
+  "published_at": "2026-12-16T16:55:33.749115+00:00",
+  "updated_at": "2026-12-16T16:55:33.749121+00:00",
+  "id": "cce1277722a94461a4bf8821de203859",
+  "created_at": "2026-12-16T16:55:33.749127+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "4b590c33b58645748273ee8cb3734612"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "6ac5b81197a344dcae014572d0e67400",
+  "blocks": [
+   {
+    "id": "fdf4acb42b054cda8c48d022ad84745e",
+    "type": "gallery",
+    "hidden": false,
+    "data": {
+     "media_ids": [
+      "6ac5b81197a344dcae014572d0e67400",
+      "4785c0845b9b48c9ad2be200fe01b599"
+     ],
+     "layout": "masonry"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Bliss Flyers",
+  "slug": "bliss-flyers",
+  "published_at": "2026-12-16T16:55:36.518048+00:00",
+  "updated_at": "2026-12-16T16:55:36.518055+00:00",
+  "id": "8093bfc47ba3478e92d5b1cc41645257",
+  "created_at": "2026-12-16T16:55:36.518061+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "31f215febadd42b0b6a02f207b7686bf"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "de003bcb17ae483db7547e81a9a6ad53",
+  "blocks": [
+   {
+    "id": "9ef06cb789044782b312eeb128cb349b",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "de003bcb17ae483db7547e81a9a6ad53",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Donate Blood",
+  "slug": "donate-blood",
+  "published_at": "2026-12-16T16:55:38.520412+00:00",
+  "updated_at": "2026-12-16T16:55:38.520419+00:00",
+  "id": "b56417678877408d99f6d00ba7c04242",
+  "created_at": "2026-12-16T16:55:38.520425+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "978a95549fea40db8e5bb209496c9cf2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "487a367f8dfb40bb9a0084563f16bf46",
+  "blocks": [
+   {
+    "id": "49e4d0cefe45466f8b44b5c779870b9c",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "487a367f8dfb40bb9a0084563f16bf46",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Namaste Hyd",
+  "slug": "namaste-hyd",
+  "published_at": "2026-12-16T16:55:39.388650+00:00",
+  "updated_at": "2026-12-16T16:55:39.388658+00:00",
+  "id": "b9f2d2acbfbe423c80adbe1f20fbc0f6",
+  "created_at": "2026-12-16T16:55:39.388664+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "978a95549fea40db8e5bb209496c9cf2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "9a0d35996bc34df2af6b04d05a834504",
+  "blocks": [
+   {
+    "id": "3de92d10f3a84687846aae9a5a204923",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "9a0d35996bc34df2af6b04d05a834504",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Josh",
+  "slug": "josh",
+  "published_at": "2026-12-16T16:55:40.213430+00:00",
+  "updated_at": "2026-12-16T16:55:40.213439+00:00",
+  "id": "a9fa34066eb64039b1c5268f092735c9",
+  "created_at": "2026-12-16T16:55:40.213445+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "978a95549fea40db8e5bb209496c9cf2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "b364084c19c74549a616d0c16e1e96c5",
+  "blocks": [
+   {
+    "id": "10edd0705e1f41768c2e38a41228ea30",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "b364084c19c74549a616d0c16e1e96c5",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Groundnut Oil Post",
+  "slug": "groundnut-oil-post",
+  "published_at": "2026-12-16T16:55:41.117507+00:00",
+  "updated_at": "2026-12-16T16:55:41.117513+00:00",
+  "id": "190606d68ef141519c18405132f38562",
+  "created_at": "2026-12-16T16:55:41.117518+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "978a95549fea40db8e5bb209496c9cf2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "69e95e61998148a68cc49dac5b4e464c",
+  "blocks": [
+   {
+    "id": "e99b0d9f96d84f9194a07711d6d29abf",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "69e95e61998148a68cc49dac5b4e464c",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Rajgad to Torna Weekend",
+  "slug": "rajgad-to-torna-weekend",
+  "published_at": "2026-12-16T16:55:42.219692+00:00",
+  "updated_at": "2026-12-16T16:55:42.219697+00:00",
+  "id": "67994d0278c3404ba3d55c472972b6d5",
+  "created_at": "2026-12-16T16:55:42.219702+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "978a95549fea40db8e5bb209496c9cf2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "619ddb6fa8d04a79afd3e33d5c69095b",
+  "blocks": [
+   {
+    "id": "24ff352659ed4f0eaeaaff95c1a68084",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "619ddb6fa8d04a79afd3e33d5c69095b",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Guwahati Itinerary",
+  "slug": "guwahati-itinerary",
+  "published_at": "2026-12-16T16:55:43.796407+00:00",
+  "updated_at": "2026-12-16T16:55:43.796413+00:00",
+  "id": "23b585aabf864d609543548619b2da67",
+  "created_at": "2026-12-16T16:55:43.796419+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "978a95549fea40db8e5bb209496c9cf2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "125ebdb9e748467bb3ef13b6f7834168",
+  "blocks": [
+   {
+    "id": "5727b1c79fe04f87bf09042bcdb928bf",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "125ebdb9e748467bb3ef13b6f7834168",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "9th March",
+  "slug": "9th-march",
+  "published_at": "2026-12-16T16:55:45.689630+00:00",
+  "updated_at": "2026-12-16T16:55:45.689636+00:00",
+  "id": "709ecfe94dd74ffd97b4dd739bf78d70",
+  "created_at": "2026-12-16T16:55:45.689642+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "978a95549fea40db8e5bb209496c9cf2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "1fd0e849d2ad4385a3b5f3e748231ad4",
+  "blocks": [
+   {
+    "id": "09298a2e5f2449b58c408a7df3f4f487",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "1fd0e849d2ad4385a3b5f3e748231ad4",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "5th March",
+  "slug": "5th-march",
+  "published_at": "2026-12-16T16:55:47.473740+00:00",
+  "updated_at": "2026-12-16T16:55:47.473747+00:00",
+  "id": "8919ff1791c44a83a80c9801267a768a",
+  "created_at": "2026-12-16T16:55:47.473752+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "978a95549fea40db8e5bb209496c9cf2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "09a112cc4a2c4ab1a4065ea56ed41680",
+  "blocks": [
+   {
+    "id": "3da6c636c16d4b90af235b3a140745bd",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "09a112cc4a2c4ab1a4065ea56ed41680",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "03.1",
+  "slug": "03-1",
+  "published_at": "2026-12-16T16:55:49.480657+00:00",
+  "updated_at": "2026-12-16T16:55:49.480663+00:00",
+  "id": "a8e021be950940229b0d45143cf8941a",
+  "created_at": "2026-12-16T16:55:49.480668+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "978a95549fea40db8e5bb209496c9cf2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "54909306917b408b9b81365fbaa0173a",
+  "blocks": [
+   {
+    "id": "a239d5036a82486382e40c541080741d",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "54909306917b408b9b81365fbaa0173a",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "16th April",
+  "slug": "16th-april",
+  "published_at": "2026-12-16T16:55:50.375230+00:00",
+  "updated_at": "2026-12-16T16:55:50.375236+00:00",
+  "id": "fc8f414f9ad441a3a69df95bb85eaeba",
+  "created_at": "2026-12-16T16:55:50.375241+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "978a95549fea40db8e5bb209496c9cf2",
+   "3cb99397b8624d73b88a62fa3c530893"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "a75665da738048c698e072bb53cef89d",
+  "blocks": [
+   {
+    "id": "6313b525d0f340cea86f8116948a62da",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "a75665da738048c698e072bb53cef89d",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "AD Post 1",
+  "slug": "ad-post-1",
+  "published_at": "2026-12-16T16:56:27.336052+00:00",
+  "updated_at": "2026-12-16T16:56:27.336057+00:00",
+  "id": "1b87b67d3e7441b2b6969f9d94121f7b",
+  "created_at": "2026-12-16T16:56:27.336062+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "31f215febadd42b0b6a02f207b7686bf",
+   "c0a76bc0c68e41b39160bb1348652f63"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "poster",
+  "cover_media_id": "e50e1a403fc9474689055fa8bb9e292a",
+  "blocks": [
+   {
+    "id": "77aa41aecc8a4f00a41e8cc57603d885",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "e50e1a403fc9474689055fa8bb9e292a",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "AWH Clinics Event Invitation",
+  "slug": "awh-clinics-event-invitation",
+  "published_at": "2026-12-16T17:21:21.443379+00:00",
+  "updated_at": "2026-12-16T17:21:21.531727+00:00",
+  "id": "21de0b13da3841c086c737dc09f80968",
+  "created_at": "2026-12-16T17:21:21.443391+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "6203f462e73b407995a79fd3dadcf2cc",
+   "f2dd5d7081eb4d6fac1ceb04787c9dc8"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "brand",
+  "cover_media_id": "52a8ef6c6ac648298b6cc016082c2142",
+  "blocks": [
+   {
+    "id": "2378843696f9497084814bbda9370f41",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "52a8ef6c6ac648298b6cc016082c2142",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Mark Elevate Logo",
+  "slug": "mark-elevate-logo",
+  "published_at": "2026-12-16T17:21:22.403650+00:00",
+  "updated_at": "2026-12-16T17:21:22.491249+00:00",
+  "id": "2f62b647be0945bcb62948d94d51c520",
+  "created_at": "2026-12-16T17:21:22.403661+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "31f215febadd42b0b6a02f207b7686bf"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "poster",
+  "cover_media_id": "3520d7eb43964dd09fd9275fc933dd5d",
+  "blocks": [
+   {
+    "id": "0259a419b83e4857af12c735ef7b50fa",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "3520d7eb43964dd09fd9275fc933dd5d",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 4,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Junun Film Poster",
+  "slug": "junun-film-poster",
+  "published_at": "2026-12-16T17:21:23.634712+00:00",
+  "updated_at": "2026-12-16T17:21:23.720842+00:00",
+  "id": "f4e3d0f0707249c09857cf66bd9193ad",
+  "created_at": "2026-12-16T17:21:23.634724+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "978a95549fea40db8e5bb209496c9cf2"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "e4dcb5248e5c4cb6bc1bc3d112570a40",
+  "blocks": [
+   {
+    "id": "0baccd7649e94263984f750a64094d1d",
+    "type": "image",
+    "hidden": false,
+    "data": {
+     "media_id": "e4dcb5248e5c4cb6bc1bc3d112570a40",
+     "size": "full"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 8,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "DataSwitch Puthandu Vazthukal",
+  "slug": "dataswitch-puthandu-vazthukal",
+  "published_at": "2026-12-16T17:21:24.649019+00:00",
+  "updated_at": "2026-12-16T17:21:24.736350+00:00",
+  "id": "e3bc82315acd46cda58835d58d8dd0f6",
+  "created_at": "2026-12-16T17:21:24.649031+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "a4187853662e4614863e8b05d6a01cff"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "gallery",
+  "cover_media_id": "2758306e0a964e76960e19778d295ecb",
+  "blocks": [
+   {
+    "id": "1c22c3d68a864369a13f431b549a519c",
+    "type": "gallery",
+    "hidden": false,
+    "data": {
+     "media_ids": [
+      "2758306e0a964e76960e19778d295ecb",
+      "58275ca091214ffb9457a5067e0d2622",
+      "b2e4a542f123433598c35a613307747b",
+      "0cd810a2b50441549edbb04f4cf0c508",
+      "0bcd62fc5321479ca0b23c672373537c"
+     ],
+     "layout": "masonry"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 10,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Amazon Product Images",
+  "slug": "amazon-product-images",
+  "published_at": "2026-12-16T17:21:28.310738+00:00",
+  "updated_at": "2026-12-16T17:21:28.401046+00:00",
+  "id": "8d4653b357a7496aae2d5aebe0d7d38e",
+  "created_at": "2026-12-16T17:21:28.310751+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "ed7f987d42c94cbfb77dfd53fb51e69a"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "publication",
+  "cover_media_id": "f88c901be0cc4a67ac4103085808be4d",
+  "blocks": [
+   {
+    "id": "cee2b503da9b4b4595bf0b1a4937cd27",
+    "type": "pdf",
+    "hidden": false,
+    "data": {
+     "media_id": "f88c901be0cc4a67ac4103085808be4d",
+     "mode": "flipbook",
+     "allow_download": false
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Moms Mix Packaging",
+  "slug": "moms-mix-packaging",
+  "published_at": "2026-12-16T17:21:30.390794+00:00",
+  "updated_at": "2026-12-16T17:21:30.478619+00:00",
+  "id": "1aa2e5d3292b434bafb03e6d4e3a919e",
+  "created_at": "2026-12-16T17:21:30.390809+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "f9b045e865fb4301b135f2ed3ef109ef"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "publication",
+  "cover_media_id": "e091992153f44e208bf81c7df2d50d0d",
+  "blocks": [
+   {
+    "id": "c8adca96a46d4e73bba5b070af7e786f",
+    "type": "pdf",
+    "hidden": false,
+    "data": {
+     "media_id": "e091992153f44e208bf81c7df2d50d0d",
+     "mode": "flipbook",
+     "allow_download": false
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Hospital Case Study",
+  "slug": "hospital-case-study",
+  "published_at": "2026-12-16T17:21:32.531427+00:00",
+  "updated_at": "2026-12-16T17:21:32.717878+00:00",
+  "id": "eb289221fcc744eb9c2e4b75d0309d2b",
+  "created_at": "2026-12-16T17:21:32.531440+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "f9b045e865fb4301b135f2ed3ef109ef"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "publication",
+  "cover_media_id": "332b060599694551910a615554dab4b4",
+  "blocks": [
+   {
+    "id": "44a0e725531944f99394885bbc2feedb",
+    "type": "pdf",
+    "hidden": false,
+    "data": {
+     "media_id": "332b060599694551910a615554dab4b4",
+     "mode": "flipbook",
+     "allow_download": false
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 4,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Newsletter 2025",
+  "slug": "newsletter-2025",
+  "published_at": "2026-12-16T17:21:35.359266+00:00",
+  "updated_at": "2026-12-16T17:21:35.519036+00:00",
+  "id": "0023f52363ea487fb4f6612011b5a062",
+  "created_at": "2026-12-16T17:21:35.359288+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "f9b045e865fb4301b135f2ed3ef109ef"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "publication",
+  "cover_media_id": "b9892670bd544605b7f303079511c2e3",
+  "blocks": [
+   {
+    "id": "0c17c18915d14227b151c5b66877c3ae",
+    "type": "pdf",
+    "hidden": false,
+    "data": {
+     "media_id": "b9892670bd544605b7f303079511c2e3",
+     "mode": "flipbook",
+     "allow_download": false
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 11,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Evolve Print Brochure",
+  "slug": "evolve-print-brochure",
+  "published_at": "2026-12-16T17:21:39.223179+00:00",
+  "updated_at": "2026-12-16T17:21:39.653115+00:00",
+  "id": "d516bafd03084c80a36a981f3272aba9",
+  "created_at": "2026-12-16T17:21:39.223193+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "f9b045e865fb4301b135f2ed3ef109ef"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "publication",
+  "cover_media_id": "7612851fd4c24b4bb9a818689e3a2863",
+  "blocks": [
+   {
+    "id": "238250528170469399ba94fe3eb405b1",
+    "type": "pdf",
+    "hidden": false,
+    "data": {
+     "media_id": "7612851fd4c24b4bb9a818689e3a2863",
+     "mode": "flipbook",
+     "allow_download": false
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 7,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "YFI LCO Pamphlet",
+  "slug": "yfi-lco-pamphlet",
+  "published_at": "2026-12-16T17:21:43.870334+00:00",
+  "updated_at": "2026-12-16T17:21:44.019589+00:00",
+  "id": "a7ab4cc0917242ada39a5fd7fd319f9c",
+  "created_at": "2026-12-16T17:21:43.870349+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "4b590c33b58645748273ee8cb3734612"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "publication",
+  "cover_media_id": "1a6ee24fe5af4f1cb6731f77d2b243e6",
+  "blocks": [
+   {
+    "id": "32daa8552afb428f96a3f32b7f18cfeb",
+    "type": "pdf",
+    "hidden": false,
+    "data": {
+     "media_id": "1a6ee24fe5af4f1cb6731f77d2b243e6",
+     "mode": "flipbook",
+     "allow_download": false
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Vedmantra Visiting Card",
+  "slug": "vedmantra-visiting-card",
+  "published_at": "2026-12-16T17:21:47.231318+00:00",
+  "updated_at": "2026-12-16T17:21:47.323804+00:00",
+  "id": "e26e43658b3a42fa95309d6d0fd8f058",
+  "created_at": "2026-12-16T17:21:47.231334+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "655b7dcb3f5544469f1362004254e055"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "cinema",
+  "cover_media_id": "4767e3fe904b4753ad2e54652de1ac9c",
+  "blocks": [
+   {
+    "id": "8bf4d86a1afe442f85dacd3570f994e4",
+    "type": "video",
+    "hidden": false,
+    "data": {
+     "media_id": "4767e3fe904b4753ad2e54652de1ac9c",
+     "cinema": true
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 4,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Octopus",
+  "slug": "octopus",
+  "published_at": "2026-12-16T17:27:13.092414+00:00",
+  "updated_at": "2026-12-16T17:33:13.953350+00:00",
+  "id": "15e9a2b4e9d248d593692d0d3bc854f3",
+  "created_at": "2026-12-16T17:27:13.092428+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "732f90d736e3462a81c091714a0696b1"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "video",
+  "cover_media_id": "edcdc2930c17483a8a6b304ab09658ce",
+  "blocks": [
+   {
+    "id": "9c91ac0b845b47bca32a459dd215ea47",
+    "type": "video",
+    "hidden": false,
+    "data": {
+     "media_id": "edcdc2930c17483a8a6b304ab09658ce"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Sleep Reel",
+  "slug": "sleep-reel",
+  "published_at": "2026-12-16T17:27:16.937499+00:00",
+  "updated_at": "2026-12-16T17:27:17.027106+00:00",
+  "id": "a199476c53a34dcc9620310f3b7508ee",
+  "created_at": "2026-12-16T17:27:16.937512+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "732f90d736e3462a81c091714a0696b1"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "video",
+  "cover_media_id": "8da4583f54c3490ab422a7bca60f0953",
+  "blocks": [
+   {
+    "id": "63cf26e4d78640d5b1547f00b6ea1d9d",
+    "type": "video",
+    "hidden": false,
+    "data": {
+     "media_id": "8da4583f54c3490ab422a7bca60f0953"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 2,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Spider",
+  "slug": "spider",
+  "published_at": "2026-12-16T17:27:19.242085+00:00",
+  "updated_at": "2026-12-16T17:27:19.331685+00:00",
+  "id": "e43928d5889b4f88a7c6170400f16757",
+  "created_at": "2026-12-16T17:27:19.242098+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "732f90d736e3462a81c091714a0696b1"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "video",
+  "cover_media_id": "d241cffb6e04491bade420f28748d479",
+  "blocks": [
+   {
+    "id": "ef5939e06cc14b37acba35189381600b",
+    "type": "video",
+    "hidden": false,
+    "data": {
+     "media_id": "d241cffb6e04491bade420f28748d479"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 4,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Video 3781",
+  "slug": "video-3781",
+  "published_at": "2026-12-16T17:27:20.794202+00:00",
+  "updated_at": "2026-12-16T17:27:20.883044+00:00",
+  "id": "4935dde2c44042cfb9b53d76ec53679b",
+  "created_at": "2026-12-16T17:27:20.794213+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "732f90d736e3462a81c091714a0696b1"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "video",
+  "cover_media_id": "730569e8efcf42888857e0a5d82986b9",
+  "blocks": [
+   {
+    "id": "07aa3ab3dd03426b91eeb592829c4938",
+    "type": "video",
+    "hidden": false,
+    "data": {
+     "media_id": "730569e8efcf42888857e0a5d82986b9"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Stop Motion",
+  "slug": "stop-motion",
+  "published_at": "2026-12-16T17:27:24.219079+00:00",
+  "updated_at": "2026-12-16T17:27:24.309723+00:00",
+  "id": "6261ac7da8f54e9d9d67e7f23fbcc79b",
+  "created_at": "2026-12-16T17:27:24.219092+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "732f90d736e3462a81c091714a0696b1"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "video",
+  "cover_media_id": "2d9934c255d24890b897a111be37834d",
+  "blocks": [
+   {
+    "id": "25b4ba8254594bbabec091020aca3aba",
+    "type": "video",
+    "hidden": false,
+    "data": {
+     "media_id": "2d9934c255d24890b897a111be37834d"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 0,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Dynapix Web Video",
+  "slug": "dynapix-web-video",
+  "published_at": "2026-12-16T17:28:21.034250+00:00",
+  "updated_at": "2026-12-16T17:28:21.082747+00:00",
+  "id": "24fcbed3900d43a1a35a31aba601fac9",
+  "created_at": "2026-12-16T17:28:21.034264+00:00"
+ },
+ {
+  "client": "",
+  "year": "",
+  "category_ids": [
+   "732f90d736e3462a81c091714a0696b1"
+  ],
+  "subcategory": "",
+  "industry": "",
+  "duration": "",
+  "role": "",
+  "project_type": "",
+  "description": "",
+  "brief": "",
+  "challenge": "",
+  "research": "",
+  "concept": "",
+  "workflow": "",
+  "solution": "",
+  "results": "",
+  "software": [],
+  "template": "video",
+  "cover_media_id": "ae2771e07d554ad0ada7033a19fecbbc",
+  "blocks": [
+   {
+    "id": "92343ea222664e5c898b96fc0ae03268",
+    "type": "video",
+    "hidden": false,
+    "data": {
+     "media_id": "ae2771e07d554ad0ada7033a19fecbbc"
+    }
+   }
+  ],
+  "status": "published",
+  "visibility": "public",
+  "recruiter": false,
+  "sort_order": 0,
+  "views": 8,
+  "deleted": false,
+  "show_locked_cover": false,
+  "seo_description": "",
+  "title": "Motion Piece (Untitled)",
+  "slug": "motion-piece-untitled",
+  "published_at": "2026-12-16T17:33:15.788059+00:00",
+  "updated_at": "2026-12-16T17:33:15.788065+00:00",
+  "id": "37157d4ab8e345dda987c257e01e4a09",
+  "created_at": "2026-12-16T17:33:15.788071+00:00"
+ }
+]

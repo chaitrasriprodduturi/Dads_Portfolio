@@ -7,6 +7,7 @@ import { useCopy, useTitle } from "../lib/hooks";
 import { Empty, Reveal, SiteFooter } from "../components/site/Bits";
 import { Blocks } from "../components/media/Blocks";
 import { Img, resLabel } from "../components/media/Img";
+import { CaseStudy } from "../components/project/CaseStudy";
 
 const SECTIONS = [["brief", "Creative brief"], ["direction", "Creative direction"], ["challenge", "Challenge"], ["research", "Research"], ["concept", "Concept development"], ["process", "Design process"], ["workflow", "Creative workflow"], ["solution", "Design solution"], ["execution", "Final execution"], ["application", "Real-world application"], ["results", "Results"], ["credits", "Credits"]];
 
@@ -78,10 +79,13 @@ export default function Project() {
   const dark = ["cinema", "screens"].includes(p.template);
   const full = p.template === "fullscreen";
   const cover = media[p.cover_media_id];
-  const meta = [["Client", p.client], ["Year", p.year], ["Category", cats.map((c) => c.name).join(", ")], ["Industry", p.industry], ["Role", p.role], ["Duration", p.duration], ["Deliverables", Array.isArray(p.deliverables) ? p.deliverables.join(", ") : p.deliverables], ["Software", (p.software || []).join(", ")], ["Screen format", p.template === "screens" && cover?.width ? resLabel(cover) : ""]].filter(([, v]) => v);
+  const deliv = Array.isArray(p.deliverables) ? p.deliverables.join(", ") : p.deliverables;
+  const cs = p.case || null;
+  const catLabel = cs?.category || cats.map((c) => c.name).join(", ");
+  const meta = [["Category", catLabel], ["Brand", p.client], ["Deliverable", deliv], ["Year", p.year], ["Role", p.role], ["Software", (p.software || []).join(", ")], ["Screen format", p.template === "screens" && cover?.width ? resLabel(cover) : ""]].filter(([, v]) => v);
   const sections = SECTIONS.filter(([k]) => p[k]);
   const share = async () => { if (navigator.share) { try { await navigator.share({ title: p.title, url: window.location.href }); } catch { /* cancelled */ } } else copy(window.location.href, "Project link copied"); };
-  const back = () => (window.history.length > 2 ? nav(-1) : nav("/work"));
+  const back = () => nav(sessionStorage.getItem("np-last-work") || "/work");
   const hasHeroBlock = (p.blocks || []).some((b) => !b.hidden);
 
   return (
@@ -89,25 +93,29 @@ export default function Project() {
       <motion.div className="fixed top-0 left-0 right-0 h-[2px] bg-signal origin-left z-[55]" style={{ scaleX: progress }} />
       <header className="mx pt-28 md:pt-36">
         <div className="flex justify-between items-center meta">
-          <button onClick={back} className="flex items-center gap-2 hover:text-signal" data-testid="back-to-gallery"><ArrowLeft size={14} /> Back to gallery</button>
+          <button onClick={back} className="flex items-center gap-2 hover:text-signal" data-testid="back-to-gallery"><ArrowLeft size={14} /> Back to Work</button>
           <div className="flex gap-4">
             <button onClick={() => copy(window.location.href, "Project link copied")} className="flex items-center gap-2 hover:text-signal" data-testid="copy-project-link"><Link2 size={14} /> <span className="hidden sm:inline">Copy link</span></button>
             <button onClick={share} className="flex items-center gap-2 hover:text-signal" data-testid="share-project"><Share2 size={14} /> <span className="hidden sm:inline">Share</span></button>
           </div>
         </div>
         {p.status !== "published" && <p className="meta mt-6 text-signal">Preview — this project is a draft</p>}
-        <h1 className="h-display mt-12 md:mt-16 max-w-[18ch]" style={{ fontSize: "clamp(2.5rem, 6.5vw, 6.5rem)", lineHeight: 0.95 }} data-testid="project-title">
+        <h1 className="h-display mt-10 md:mt-14 max-w-[20ch]" style={{ fontSize: "clamp(2.25rem, 5.4vw, 5.5rem)", lineHeight: 0.98 }} data-testid="project-title">
           <span className="mask"><span className="ch" style={{ animationDelay: ".05s" }}>{p.title}<span className="text-signal">.</span></span></span>
         </h1>
-        <div className="grid grid-cols-12 gap-6 mt-12 pb-12 border-b border-line">
-          {p.description && <p className="col-span-12 md:col-span-6 text-lg md:text-xl leading-relaxed fade-up" style={{ animationDelay: ".3s" }}>{p.description}</p>}
-          <dl className={`col-span-12 ${p.description ? "md:col-span-5 md:col-start-8" : "md:col-span-12"} grid grid-cols-2 gap-x-6 gap-y-5 fade-up`} style={{ animationDelay: ".4s" }}>
-            {meta.map(([k, v]) => <div key={k}><dt className="meta text-mute">{k}</dt><dd className="mt-1">{k === "Category" ? cats.map((c, i) => <span key={c.id}>{i > 0 && ", "}<Link to={`/work/${c.slug}`} className="ulink">{c.name}</Link></span>) : v}</dd></div>)}
+        <div className="grid grid-cols-12 gap-x-6 gap-y-8 mt-10 md:mt-12 pb-10 md:pb-12 border-b border-line">
+          {p.description && <p className="col-span-12 lg:col-span-6 text-[18px] md:text-[21px] leading-[1.55] tracking-[-0.005em] fade-up" style={{ animationDelay: ".3s" }} data-testid="project-overview">{p.description}</p>}
+          <dl className={`col-span-12 ${p.description ? "lg:col-span-5 lg:col-start-8" : ""} grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-5 fade-up content-start`} style={{ animationDelay: ".4s" }} data-testid="project-meta">
+            {meta.map(([k, v]) => <div key={k} className={k === "Category" ? "col-span-2 sm:col-span-3" : ""}><dt className="text-[12.5px] font-semibold text-mute">{k}</dt><dd className="mt-1 text-[15px]">{k === "Category" && !cs?.category ? cats.map((c, i) => <span key={c.id}>{i > 0 && ", "}<Link to={`/work/${c.slug}`} className="ulink">{c.name}</Link></span>) : v}</dd></div>)}
           </dl>
         </div>
       </header>
 
-      {!hasHeroBlock && media[p.cover_media_id] && <div className="mx mt-12"><Img m={media[p.cover_media_id]} fit="contain" /></div>}
+      {!hasHeroBlock && media[p.cover_media_id] && <div className="mx mt-10 md:mt-12"><Img m={media[p.cover_media_id]} fit="contain" /></div>}
+
+      <section className={full ? "mt-10 md:mt-12 [&_.space-y-16>*]:!mt-2 md:[&_.space-y-16>*]:!mt-3" : "mx mt-10 md:mt-12"} data-testid="project-artwork"><Blocks blocks={p.blocks} media={media} /></section>
+
+      <CaseStudy cs={cs} />
 
       {sections.length > 0 && (
         <section className="mx mt-16 md:mt-24">
@@ -120,12 +128,11 @@ export default function Project() {
         </section>
       )}
 
-      <section className={full ? "mt-10 md:mt-14 [&_.space-y-16>*]:!mt-2 md:[&_.space-y-16>*]:!mt-3" : "mx mt-16 md:mt-24"}><Blocks blocks={p.blocks} media={media} /></section>
-
-      <nav className="mx mt-24 grid md:grid-cols-2 border-t border-line" aria-label="More projects">
+      <nav className="mx grid md:grid-cols-2 border-t border-line" aria-label="More projects">
         <Adjacent label="Previous" p={data.prev} media={media} />
         <Adjacent label="Next" p={data.next} media={media} align="right" />
       </nav>
+      <div className="mx border-t border-line py-6 flex justify-center"><button onClick={back} className="btn btn-ghost" data-testid="back-to-work-bottom"><ArrowLeft size={15} /> Back to Work</button></div>
       {data.related?.length > 0 && (
         <section className="mx mt-10">
           <p className="meta text-mute mb-6">Related work</p>
