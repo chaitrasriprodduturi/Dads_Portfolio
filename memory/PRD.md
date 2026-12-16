@@ -24,6 +24,10 @@ Create an extraordinary, award-worthy interactive designer portfolio for Nithish
 - Admin: overview stats, projects (bulk publish/unpublish/trash/restore/category/recruiter, duplicate, drag reorder, preview drafts), block editor (drag/duplicate/hide/remove), bulk upload (files/folder, progress, retry, duplicate detection, individual vs grouped), media library (folders, search, filters, rename, alt, replace, download original, associations, soft delete), enquiries inbox, settings (profile, homepage, about, recruiter, categories CRUD/reorder/merge/hide/subcategory/cover/presentation, services, brand/SEO/nav/accent/favicon/logo, notifications, password change, JSON backup).
 - 21 Wix artworks imported & published.
 
+## Update (2026-12-16) — client works + upgrades
+- Imported via `backend/import_assets.py` (published): AWH Clinics Event Invitation (Posters, Invitations), Mark Elevate Logo (Logo, Brand Identity), Junun Film Poster (Posters), DataSwitch Puthandu Vazthukal (Social), Amazon Product Images (5 Parve images, one project, UI & Digital Design), Moms Mix Packaging (PDF flipbook, Packaging only), 4 brochures as flipbooks in Brochures & Catalogues (Hospital Case Study, Newsletter 2025, Evolve Print Brochure, YFI LCO Pamphlet), Vedmantra Visiting Card (PDF, Print Design), 6 videos in Motion Graphics (Dynapix Web Video, Octopus, Sleep Reel, Spider, Video 3781, Stop Motion).
+- Pixel-assembly intro for the hero name (once per session), category chips with counts, keyboard shortcuts (G/I/M, /, R), row-ordered masonry with numbering + category, hover-play video cards with Motion badge, PDF render auto-resume after restarts, video sizing fix for vertical videos, descender clipping fix.
+
 ## Backlog
 - P1: per-page Open Graph images need SSR/prerender (SPA serves one static OG image); Emergent-managed sign-in as an extra login option; media hard-delete from storage (API has no delete).
 - P2: analytics charts over time; brand-identity case-study presets; PDF text search.

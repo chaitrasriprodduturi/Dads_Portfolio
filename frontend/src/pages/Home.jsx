@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
 import { BASE, useSite, waHref } from "../lib/api";
@@ -6,19 +6,85 @@ import { isFinePointer, prefersReduced, useTitle } from "../lib/hooks";
 import { useTransition } from "../components/site/Transition";
 import { Availability, CopyEmail, LocalTime, Magnetic, SocialLinks } from "../components/site/Bits";
 
-function Word({ text, delay, withPeriod, periodRef }) {
+function Word({ text, delay, withPeriod, periodRef, pix }) {
+  const cls = pix ? "inline-block" : "ch";
   return (
     <span className="mask whitespace-nowrap">
       {[...text].map((c, i) => (
-        <span key={i} className="ch" style={{ animationDelay: `${delay + i * 0.035}s` }}><span data-ch className="inline-block">{c}</span></span>
+        <span key={i} className={cls} style={{ animationDelay: `${delay + i * 0.035}s` }}><span data-ch className="inline-block">{c}</span></span>
       ))}
       {withPeriod && (
-        <span className="ch" style={{ animationDelay: `${delay + text.length * 0.035 + 0.12}s` }}>
+        <span className={cls} style={{ animationDelay: `${delay + text.length * 0.035 + 0.12}s` }}>
           <span ref={periodRef} data-period className="inline-block text-signal transition-transform duration-700 ease-cine hover:scale-125" data-testid="hero-period">.</span>
         </span>
       )}
     </span>
   );
+}
+
+/* Signature intro: the name assembles from scattered pixels into type — "from pixels to public spaces". */
+function usePixelIntro(ref, enabled, onDone) {
+  useEffect(() => {
+    if (!enabled) return undefined;
+    let raf, cancelled = false, cv;
+    const finish = () => { onDone(); if (cv) { cv.style.opacity = "0"; setTimeout(() => cv?.remove(), 500); } };
+    const run = async () => {
+      try { await document.fonts.ready; } catch { /* ignore */ }
+      const h1 = ref.current;
+      if (cancelled || !h1) return;
+      const box = h1.getBoundingClientRect();
+      const W = box.width, H = box.height, dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv = document.createElement("canvas");
+      cv.width = W * dpr; cv.height = H * dpr; cv.setAttribute("aria-hidden", "true");
+      const host = h1.parentElement;
+      host.style.position = "relative";
+      const hb = host.getBoundingClientRect();
+      Object.assign(cv.style, { position: "absolute", left: `${box.left - hb.left}px`, top: `${box.top - hb.top}px`, width: `${W}px`, height: `${H}px`, pointerEvents: "none", transition: "opacity .45s ease" });
+      host.appendChild(cv);
+      const off = document.createElement("canvas");
+      off.width = cv.width; off.height = cv.height;
+      const o = off.getContext("2d", { willReadFrequently: true });
+      o.scale(dpr, dpr); o.textBaseline = "middle";
+      h1.querySelectorAll("[data-ch],[data-period]").forEach((el) => {
+        const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+        o.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        o.fillStyle = el.hasAttribute("data-period") ? "#ff0000" : "#000000";
+        o.fillText(el.textContent, r.left - box.left, r.top - box.top + r.height / 2);
+      });
+      const img = o.getImageData(0, 0, off.width, off.height).data;
+      const fs = parseFloat(getComputedStyle(h1).fontSize);
+      const s = Math.max(4, Math.round(fs / 15));
+      const blocks = [];
+      for (let y = 0; y < H; y += s) for (let x = 0; x < W; x += s) {
+        const i = (Math.floor((y + s / 2) * dpr) * off.width + Math.floor((x + s / 2) * dpr)) * 4;
+        if (img[i + 3] > 110) blocks.push({ x, y, red: img[i] > 128, sx: x + (Math.random() - 0.5) * W * 0.6, sy: y + (Math.random() - 0.5) * H * 1.4, d: (x / W) * 0.38 + Math.random() * 0.14 });
+      }
+      const ctx = cv.getContext("2d");
+      ctx.scale(dpr, dpr);
+      const fg = getComputedStyle(h1).color;
+      const accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#FF4D00";
+      const t0 = performance.now();
+      const frame = (t) => {
+        const e = (t - t0) / 1000;
+        ctx.clearRect(0, 0, W, H);
+        let done = true;
+        for (const b of blocks) {
+          const p = Math.min(1, Math.max(0, (e - 0.15 - b.d) / 0.85));
+          if (p < 1) done = false;
+          const k = 1 - Math.pow(1 - p, 4);
+          const sz = (s - 1) * (0.35 + 0.65 * k);
+          ctx.globalAlpha = Math.min(1, p * 3);
+          ctx.fillStyle = b.red ? accent : fg;
+          ctx.fillRect(b.sx + (b.x - b.sx) * k, b.sy + (b.y - b.sy) * k, sz, sz);
+        }
+        if (done) return finish();
+        raf = requestAnimationFrame(frame);
+      };
+      raf = requestAnimationFrame(frame);
+    };
+    run();
+    return () => { cancelled = true; cancelAnimationFrame(raf); cv?.remove(); };
+  }, [enabled]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 export default function Home() {
@@ -29,6 +95,9 @@ export default function Home() {
   const stage = useRef(null);
   const period = useRef(null);
   const base = Number(h.weight) || 600;
+  const [pix] = useState(() => !prefersReduced() && !sessionStorage.getItem("np-intro"));
+  const [revealed, setRevealed] = useState(!pix);
+  usePixelIntro(stage, pix, () => { setRevealed(true); sessionStorage.setItem("np-intro", "1"); });
 
   useEffect(() => {
     if (!isFinePointer() || prefersReduced() || !stage.current) return undefined;
@@ -79,9 +148,9 @@ export default function Home() {
       </div>
 
       <div className="flex-1 flex flex-col justify-center min-h-0">
-        <h1 ref={stage} className="h-display select-none will-change-transform hero-name" style={{ fontVariationSettings: `'wght' ${base}`, fontWeight: base, transformStyle: "preserve-3d" }} aria-label={`${h.first} ${h.last}.`} data-testid="hero-name">
-          <Word text={h.first || "NITHISH"} delay={0.25} />
-          <Word text={h.last || "PRODDUTURI"} delay={0.42} withPeriod periodRef={period} />
+        <h1 ref={stage} className="relative h-display select-none will-change-transform hero-name" style={{ opacity: revealed || !pix ? 1 : 0.001, transition: "opacity .5s ease", fontVariationSettings: `'wght' ${base}`, fontWeight: base, transformStyle: "preserve-3d" }} aria-label={`${h.first} ${h.last}.`} data-testid="hero-name">
+          <Word text={h.first || "NITHISH"} delay={0.25} pix={pix} />
+          <Word text={h.last || "PRODDUTURI"} delay={0.42} withPeriod periodRef={period} pix={pix} />
         </h1>
       </div>
 

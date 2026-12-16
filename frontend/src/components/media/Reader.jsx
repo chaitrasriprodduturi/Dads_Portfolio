@@ -88,8 +88,7 @@ export function Reader({ media: initial, mode: initialMode = "flipbook", allowDo
     });
     flip.loadFromHTML(pages);
     flip.on("flip", (e) => { setPage(e.data); load(e.data); if (soundRef.current) flipSound(); });
-    flip.on("changeOrientation", (e) => setPortrait(e.data === "portrait"));
-    setPortrait(flip.getOrientation?.() === "portrait");
+    setPortrait(single);
     pf.current = flip;
     return () => { try { flip.destroy(); } catch { /* noop */ } pf.current = null; container.innerHTML = ""; };
   }, [mode, ready, m?.id, n, ratio, vw]); // eslint-disable-line react-hooks/exhaustive-deps

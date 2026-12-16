@@ -49,7 +49,7 @@ img { user-select: none; -webkit-user-drag: none; }
 /* hero masked reveal */
 .hero-name { font-size: 15vw; }
 @media (min-width: 768px) { .hero-name { font-size: clamp(3rem, min(14.2vw, 26svh), 19rem); } }
-.mask { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.mask { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.16em; }
 .ch { display: inline-block; will-change: transform, font-variation-settings; transform: translateY(108%); animation: rise 1s var(--ease) forwards; }
 @keyframes rise { to { transform: translateY(0); } }
 .fade-up { opacity: 0; transform: translateY(14px); animation: fadeUp .9s var(--ease) forwards; }

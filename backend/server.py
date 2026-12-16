@@ -174,11 +174,11 @@ def public_media(m: dict) -> dict:
     return out
 
 
-async def render_pdf_pages(mid: str, base: str, data: bytes):
+async def render_pdf_pages(mid: str, base: str, data: bytes, start: int = 0):
     try:
         doc = await run_in_threadpool(mp.pdf_open, data)
         n = doc.page_count
-        for i in range(n):
+        for i in range(start, n):
             md = await run_in_threadpool(mp.render_page, doc, i, 1100)
             hd = await run_in_threadpool(mp.render_page, doc, i, 2400)
             await store(f"{base}/p{i}_md.webp", md, "image/webp")
@@ -883,8 +883,18 @@ app.add_middleware(CORSMiddleware, allow_credentials=True, allow_origins=os.envi
                    allow_methods=["*"], allow_headers=["*"])
 
 
+async def resume_pdf_renders():
+    async for m in db.media.find({"kind": "pdf", "deleted": False, "pdf.status": "processing"}, NOID):
+        try:
+            data, _ = await run_in_threadpool(get_object, f"{m['base']}/original.{m['ext']}")
+            await render_pdf_pages(m["id"], m["base"], data, m["pdf"].get("rendered", 0))
+        except Exception:  # noqa: BLE001
+            log.exception("resume render failed")
+
+
 @app.on_event("startup")
 async def startup():
+    asyncio.create_task(resume_pdf_renders())
     await db.projects.create_index("slug")
     await db.media.create_index("id")
     await db.media.create_index("sha256")

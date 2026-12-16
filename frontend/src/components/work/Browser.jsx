@@ -7,6 +7,7 @@ import { mediaUrl, ratioOf } from "../../lib/api";
 import { isFinePointer, useKey, useScrollRestore, useSwipe } from "../../lib/hooks";
 import { useTransition } from "../site/Transition";
 import { Img } from "../media/Img";
+import { HoverVideo } from "../media/VideoPlayer";
 import { Empty } from "../site/Bits";
 
 export function FloatingPreview({ srcs, active }) {
@@ -28,7 +29,7 @@ export function FloatingPreview({ srcs, active }) {
   );
 }
 
-function Card({ p, m, i }) {
+function Card({ p, m, i, cat }) {
   const { expand } = useTransition();
   const ref = useRef(null);
   return (
@@ -36,14 +37,36 @@ function Card({ p, m, i }) {
       initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: Math.min(i, 8) * 0.04, ease: [0.16, 1, 0.3, 1] }}
       className="group block break-inside-avoid mb-8 sm:mb-10" data-testid={`project-card-${p.slug}`} data-cursor="View">
       <div className="overflow-hidden">
-        {p.locked && !m ? <div className="aspect-[4/5] bg-surface grid place-items-center"><Lock /></div> :
+        {p.locked && !m ? <div className="aspect-[4/5] bg-surface grid place-items-center"><Lock /></div> : m?.kind === "video" ? (
+          <div className="relative"><HoverVideo m={m} /><span className="absolute top-3 left-3 meta !text-[10px] bg-ink text-paper px-2 py-1 flex items-center gap-1.5 pointer-events-none"><span className="w-1.5 h-1.5 rounded-full bg-signal" />Motion</span></div>
+        ) :
           <div className="transition-transform duration-[1.1s] ease-cine group-hover:scale-[1.03]"><Img m={m} imgRef={ref} variant="thumb" sizes="(max-width:640px) 100vw, 33vw" /></div>}
       </div>
-      <div className="flex items-baseline justify-between gap-4 mt-3">
-        <h3 className="font-display text-lg tracking-tight leading-tight">{p.title}{p.locked && <Lock size={13} className="inline ml-2 -mt-1" />}</h3>
+      <div className="grid grid-cols-[auto_1fr_auto] items-baseline gap-x-3 mt-3">
+        <span className="meta text-mute tnum">{String(i + 1).padStart(2, "0")}</span>
+        <h3 className="font-display text-lg tracking-tight leading-tight transition-colors duration-500 group-hover:text-signal">{p.title}{p.locked && <Lock size={13} className="inline ml-2 -mt-1" />}</h3>
         <span className="meta text-mute shrink-0">{p.year}</span>
+        {cat && <span className="meta text-mute col-start-2 mt-1 !text-[11px]">{cat}</span>}
       </div>
     </motion.a>
+  );
+}
+
+function useCols() {
+  const get = () => (window.innerWidth >= 1024 ? 3 : window.innerWidth >= 640 ? 2 : 1);
+  const [n, setN] = useState(get);
+  useEffect(() => { const f = () => setN(get()); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
+  return n;
+}
+
+function Masonry({ list, media, catName }) {
+  const n = useCols();
+  const cols = Array.from({ length: n }, () => []);
+  list.forEach((p, i) => cols[i % n].push([p, i]));
+  return (
+    <div className="flex gap-6 lg:gap-10 items-start" data-testid="grid-view">
+      {cols.map((c, k) => <div key={k} className="flex-1 min-w-0">{c.map(([p, i]) => <Card key={p.id} p={p} m={media[p.cover_media_id]} i={i} cat={catName(p)} />)}</div>)}
+    </div>
   );
 }
 
@@ -136,6 +159,16 @@ export function Browser({ projects, media, categories, lockCategory, loading }) 
   }, [scoped, q, client, year, sw, sub, sort]); // eslint-disable-line react-hooks/exhaustive-deps
   useScrollRestore(window.location.pathname + window.location.search, !loading);
   const surprise = () => { const pool = list.length ? list : projects; if (pool.length) nav(`/project/${pool[Math.floor(Math.random() * pool.length)].slug}`); };
+  useKey((e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || immersive !== null) return;
+    const k = e.key.toLowerCase();
+    if (k === "g") setMode("grid");
+    if (k === "i") setMode("index");
+    if (k === "m") setMode("immersive");
+    if (k === "r") surprise();
+    if (k === "/") { e.preventDefault(); document.querySelector('[data-testid="search-input"]')?.focus(); }
+  }, [list, immersive]);
+  const counts = useMemo(() => { const c = {}; projects.forEach((p) => (p.category_ids || []).forEach((id) => { c[id] = (c[id] || 0) + 1; })); return c; }, [projects]);
   const Sel = ({ k, v, opts, label }) => opts.length > 0 && (
     <select value={v} onChange={(e) => set(k, e.target.value)} className="field !py-2 !text-sm !w-auto min-w-[120px] cursor-pointer" aria-label={label} data-testid={`filter-${k}`}>
       <option value="">{label}</option>{opts.map((o) => <option key={o.value ?? o} value={o.value ?? o}>{o.label ?? o}</option>)}
@@ -146,11 +179,10 @@ export function Browser({ projects, media, categories, lockCategory, loading }) 
     <section className="mx" data-testid="project-browser">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-ink">
         <div className="flex gap-5 meta" role="tablist" aria-label="View mode">
-          {MODES.map(([k, l]) => <button key={k} role="tab" aria-selected={mode === k} onClick={() => setMode(k)} className={`relative pb-1 transition-colors ${mode === k ? "text-ink" : "text-mute hover:text-ink"}`} data-testid={`view-mode-${k}`}>{l}{mode === k && <motion.span layoutId="mode-line" className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-signal" />}</button>)}
+          {MODES.map(([k, l]) => <button key={k} role="tab" aria-selected={mode === k} onClick={() => setMode(k)} className={`relative pb-1 transition-colors ${mode === k ? "text-ink" : "text-mute hover:text-ink"}`} data-testid={`view-mode-${k}`}>{l}<kbd className="ml-1.5 text-[10px] opacity-50 font-mono hidden md:inline">{k[0].toUpperCase()}</kbd>{mode === k && <motion.span layoutId="mode-line" className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-signal" />}</button>)}
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <label className="relative flex items-center"><Search size={15} className="absolute left-0 text-mute" /><input value={q} onChange={(e) => set("q", e.target.value)} placeholder="Search projects" className="field !py-2 !pl-6 !text-sm w-48" data-testid="search-input" /></label>
-          {!lockCategory && Sel({ k: "cat", v: cat, label: "All categories", opts: categories.map((c) => ({ value: c.id, label: c.name })) })}
+          <label className="relative flex items-center"><Search size={15} className="absolute left-0 text-mute" /><input value={q} onChange={(e) => set("q", e.target.value)} placeholder="Search projects   /" className="field !py-2 !pl-6 !text-sm w-48" data-testid="search-input" /></label>
           {Sel({ k: "sub", v: sub, label: "Subcategory", opts: subs })}
           {Sel({ k: "client", v: client, label: "Client", opts: clients })}
           {Sel({ k: "year", v: year, label: "Year", opts: years })}
@@ -158,9 +190,22 @@ export function Browser({ projects, media, categories, lockCategory, loading }) 
           <select value={sort} onChange={(e) => set("sort", e.target.value === "custom" ? "" : e.target.value)} className="field !py-2 !text-sm !w-auto" aria-label="Sort" data-testid="sort-select">
             <option value="custom">Curated order</option><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="az">A — Z</option>
           </select>
-          <button onClick={surprise} className="meta flex items-center gap-2 hover:text-signal transition-colors" data-testid="surprise-me-btn"><Shuffle size={14} /> Surprise me</button>
+          <button onClick={surprise} className="meta flex items-center gap-2 hover:text-signal transition-colors" data-testid="surprise-me-btn"><Shuffle size={14} /> Surprise me <kbd className="text-[10px] opacity-50 hidden md:inline">R</kbd></button>
         </div>
       </div>
+      {!lockCategory && (
+        <div className="flex gap-2 overflow-x-auto no-scrollbar py-5 -mx-[var(--mx)] px-[var(--mx)] border-b border-line" role="tablist" aria-label="Filter by category" data-testid="category-chips">
+          {[{ id: "", name: "All" }, ...categories].map((c) => {
+            const on = cat === c.id;
+            return (
+              <button key={c.id || "all"} role="tab" aria-selected={on} onClick={() => set("cat", c.id)} className={`relative shrink-0 px-4 py-2 text-sm border transition-colors duration-300 ${on ? "text-paper border-ink" : "border-line hover:border-ink"}`} data-testid={`chip-${c.slug || "all"}`}>
+                {on && <motion.span layoutId="chip-bg" className="absolute inset-0 bg-ink" transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }} />}
+                <span className="relative">{c.name}<sup className="ml-1 meta !text-[9px] opacity-70">{c.id ? counts[c.id] || 0 : projects.length}</sup></span>
+              </button>
+            );
+          })}
+        </div>
+      )}
       <p className="meta text-mute py-4" data-testid="result-count">{loading ? "Loading" : `${list.length} project${list.length === 1 ? "" : "s"}`}</p>
       {loading ? (
         <div className="columns-1 sm:columns-2 lg:columns-3 gap-8">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="skeleton mb-8" style={{ aspectRatio: i % 2 ? "4/5" : "1" }} />)}</div>
@@ -169,7 +214,7 @@ export function Browser({ projects, media, categories, lockCategory, loading }) 
       ) : mode === "index" ? (
         <IndexView list={list} media={media} catName={catName} />
       ) : (
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 lg:gap-10">{list.map((p, i) => <Card key={p.id} p={p} m={media[p.cover_media_id]} i={i} />)}</div>
+        <Masonry list={list} media={media} catName={catName} />
       )}
       {immersive !== null && list.length > 0 && <Immersive list={list} media={media} start={immersive} catName={catName} onClose={() => setImmersive(null)} />}
     </section>

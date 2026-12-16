@@ -45,9 +45,8 @@ export function VideoPlayer({ m, poster, url, className = "", dark }) {
     if (k === "f") fs();
   };
   const ratio = m.width && m.height ? m.width / m.height : 16 / 9;
-  const vertical = ratio < 1;
   return (
-    <div ref={wrap} tabIndex={0} onKeyDown={onKey} className={`group relative bg-black outline-none mx-auto ${className}`} style={{ aspectRatio: ratio, maxHeight: "85vh", width: vertical ? "auto" : "100%", height: vertical ? "85vh" : "auto", maxWidth: "100%" }} data-testid="video-player">
+    <div ref={wrap} tabIndex={0} onKeyDown={onKey} className={`group relative bg-black outline-none mx-auto ${className}`} style={{ aspectRatio: ratio, width: `min(100%, calc(85vh * ${ratio.toFixed(4)}))` }} data-testid="video-player">
       <video ref={v} src={mediaUrl(m, "original")} poster={poster || (m.has_poster ? mediaUrl(m, "preview") : undefined)} playsInline preload="metadata" onClick={toggle} className="absolute inset-0 w-full h-full object-contain" data-cursor={st.playing ? "Pause" : "Play"} />
       {!st.playing && (
         <button onClick={toggle} className="absolute inset-0 m-auto w-20 h-20 rounded-full bg-signal text-white grid place-items-center transition-transform duration-500 hover:scale-110" aria-label="Play video" data-testid="video-play-btn"><Play size={26} fill="currentColor" /></button>
