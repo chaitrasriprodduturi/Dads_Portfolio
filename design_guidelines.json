@@ -1,0 +1,168 @@
+{
+  "project": {
+    "name": "Nithish Prodduturi Portfolio",
+    "role": "Multidisciplinary Visual Designer",
+    "location": "Hyderabad, India",
+    "concept": "FROM PIXELS TO PUBLIC SPACES",
+    "app_type": "hybrid_fullstack",
+    "tech_stack": "FastAPI + React (JS/JSX) + Tailwind CSS + Lucide React + Framer Motion"
+  },
+  "design_tokens": {
+    "colors": {
+      "light": {
+        "background": "#F5F4F0",
+        "surface": "#EFECE6",
+        "surface_elevated": "#E8E4DC",
+        "foreground": "#141414",
+        "foreground_muted": "#525252",
+        "foreground_subtle": "#737373",
+        "border": "#D8D4CC",
+        "border_strong": "#141414",
+        "accent": "#FF4D00",
+        "accent_hover": "#E04400",
+        "accent_contrast": "#FFFFFF"
+      },
+      "dark": {
+        "background": "#101010",
+        "surface": "#171717",
+        "surface_elevated": "#212121",
+        "foreground": "#F5F4F0",
+        "foreground_muted": "#A3A3A3",
+        "foreground_subtle": "#737373",
+        "border": "#282828",
+        "border_strong": "#F5F4F0",
+        "accent": "#FF4D00",
+        "accent_hover": "#FF621F",
+        "accent_contrast": "#FFFFFF"
+      }
+    },
+    "typography": {
+      "families": {
+        "display": "Space Grotesk, sans-serif",
+        "body": "Manrope, sans-serif",
+        "editorial": "Instrument Serif, serif",
+        "meta": "IBM Plex Mono, monospace"
+      },
+      "google_fonts_url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+      "scale": {
+        "hero_display": "clamp(2.75rem, 8.5vw, 6.5rem)",
+        "h1": "clamp(2rem, 5vw, 3.75rem)",
+        "h2": "clamp(1.5rem, 3.5vw, 2.5rem)",
+        "h3": "clamp(1.25rem, 2vw, 1.75rem)",
+        "body": "clamp(0.95rem, 1vw, 1.05rem)",
+        "body_sm": "0.875rem",
+        "meta": "0.75rem"
+      }
+    },
+    "layout_grid": {
+      "columns": 12,
+      "desktop_margin": "clamp(1.5rem, 6vw, 5rem)",
+      "mobile_margin": "1.25rem",
+      "column_gap": "1.5rem",
+      "bento_style": "Tetris & editorial rule lines, sharp 0px corners"
+    },
+    "motion": {
+      "durations": {
+        "instant": "150ms",
+        "normal": "300ms",
+        "cinematic": "600ms",
+        "hero_reveal": "1400ms"
+      },
+      "easings": {
+        "cinematic": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "hover": "cubic-bezier(0.22, 1, 0.36, 1)"
+      }
+    }
+  },
+  "prohibited_elements": [
+    "No purple/blue tech gradients",
+    "No glassmorphism overlays or blur pills",
+    "No floating rounded pill containers for main navigation",
+    "No rounded card borders (strictly sharp border edges, 0px or max 2px)",
+    "No neon glow or colored drop shadows",
+    "No arbitrary stock illustration slop or percentage skill progress bars",
+    "No generic centered layout containers"
+  ],
+  "np_monogram_svg": {
+    "concept": "Constructivist sharp geometric monogram merging 'N' and 'P' with international orange signature dot",
+    "svg_code": "<svg viewBox='0 0 40 40' width='36' height='36' fill='none' xmlns='http://www.w3.org/2000/svg' data-testid='np-monogram-logo'><rect width='40' height='40' fill='currentColor' class='text-neutral-900 dark:text-neutral-100'/><path d='M10 28V12H14L20 22V12H23V28H19L13 18V28H10Z' fill='currentColor' class='text-neutral-100 dark:text-neutral-900'/><path d='M25 12H30C32.2 12 33.5 13.3 33.5 15.5C33.5 17.7 32.2 19 30 19H25V12ZM28 16.5H30C30.8 16.5 31.2 16.1 31.2 15.5C31.2 14.9 30.8 14.5 30 14.5H28V16.5Z' fill='currentColor' class='text-neutral-100 dark:text-neutral-900'/><rect x='25' y='24' width='4' height='4' fill='#FF4D00'/></svg>"
+  },
+  "component_styling_rules": {
+    "navigation": {
+      "type": "Full-width editorial top bar locked with solid border-b (NO floating pills)",
+      "classes": "w-full border-b border-border bg-background/95 sticky top-0 z-50 px-6 lg:px-16 py-4 flex items-center justify-between",
+      "elements": "Monogram 'NP.' left, editorial route links center/right, Hyderabad IST live clock right, theme toggle with sound micro-tap"
+    },
+    "buttons": {
+      "primary": "inline-flex items-center justify-center font-mono text-xs uppercase tracking-widest px-6 py-3.5 bg-foreground text-background border border-foreground hover:bg-[#FF4D00] hover:border-[#FF4D00] hover:text-white transition-colors duration-200",
+      "secondary": "inline-flex items-center justify-center font-mono text-xs uppercase tracking-widest px-6 py-3.5 bg-transparent text-foreground border border-border hover:border-foreground transition-colors duration-200",
+      "magnetic": "Implement magnetic offset movement on desktop pointer-enter using framer-motion useSpring"
+    },
+    "dividers": "border-t border-border my-8 lg:my-12",
+    "inputs": "w-full bg-surface border border-border focus:border-[#FF4D00] focus:ring-0 p-3.5 font-mono text-sm text-foreground placeholder:text-foreground-subtle outline-none rounded-none"
+  },
+  "page_composition_notes": {
+    "home": {
+      "route": "/",
+      "layout": "Viewport-locked kinetic typographic hero. Strict rule: NO project cards on homepage.",
+      "hero_title": "NITHISH<br/>PRODDUTURI<span class='text-[#FF4D00]'>.</span>",
+      "sub_headline": "FROM PIXELS TO PUBLIC SPACES",
+      "features": [
+        "Variable font optical weight reaction on mouse move",
+        "Magnetic CTA buttons: 'Explore My Work ↗' and 'Download Resume ↓'",
+        "Live status badge: 'Available for commissions & art direction • HYD, IND [IST live time]'",
+        "Minimal horizontal editorial footer with email, WhatsApp, Behance, LinkedIn, Instagram"
+      ]
+    },
+    "work_directory": {
+      "route": "/work",
+      "heading": "THE WORK.",
+      "modes": ["Grid Masonry", "Numbered Index List", "Immersive Fullscreen Slides"],
+      "hover_behavior": "Hovering table rows or items renders cursor-following floating media preview card (1:1 / 16:9)",
+      "categories": ["Graphic & Identity", "Motion & Title", "Video Editing", "Advertising & DOOH", "3D Anamorphic Public Space"]
+    },
+    "case_study": {
+      "route": "/project/:slug",
+      "modules": [
+        "Hero billboard with client, year, discipline, deliverables",
+        "DOOH / Billboard Screen Frame interactive mockup",
+        "Dark Cinema Mode viewport toggle for 3D Anamorphic screen simulations",
+        "Before/After comparison slider (Raw vs Graded, Draft vs Final)",
+        "PDF interactive reader previewer module",
+        "Typography & Color Palette breakdown specimens"
+      ]
+    },
+    "about": {
+      "route": "/about",
+      "headline": "Behind the pixels.",
+      "composition": "2-column asymmetrical split. Left: architectural portrait/profile + live Hyderabad coordinates. Right: career narrative, public installation philosophy, exhibitions, tools."
+    },
+    "services": {
+      "route": "/services",
+      "composition": "Numbered typographic directory (01 to 05) with expandable deliverables accordions and technical specifications."
+    },
+    "recruiter": {
+      "route": "/recruiter",
+      "headline": "For Hiring Managers & Producers",
+      "composition": "Fast, high-density single-page summary: direct resume download, key competencies, software proficiency stack, references, quick contact."
+    },
+    "contact": {
+      "route": "/contact",
+      "headline": "Have something in mind? Let's make it happen.",
+      "composition": "Left: Direct channel links (email, phone, WhatsApp, calendar booking). Right: Structured project inquiry form."
+    },
+    "admin": {
+      "route": "/admin",
+      "layout": "High-density editorial command center: Project Manager, Media Asset Library, Enquiry Inbox, System Settings.",
+      "style": "Dark/light high contrast, dense table rows, status pills, filter toolbar, cardless."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Load fonts from design_tokens.typography.google_fonts_url inside public/index.html or @import in index.css.",
+    "Implement light and dark mode toggling cleanly via document.documentElement.classList.toggle('dark').",
+    "Adhere strictly to prohibited elements: zero blur pill navs, zero gradient buttons, 0px border-radii everywhere.",
+    "All interactive elements (buttons, inputs, links, tabs, cards) MUST include kebab-case data-testid attributes.",
+    "Ensure lenis smooth scrolling is enabled on main route transitions.",
+    "Use Javascript (.js/.jsx) for all frontend files."
+  ]
+}
