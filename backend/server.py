@@ -532,13 +532,21 @@ async def get_project(slug: str, req: Request):
         return {"project": {**summary(p), "locked": True}, "media": {}, "related": [], "prev": None, "next": None}
     allp = await published_projects()
     same = [x for x in allp if set(x.get("category_ids", [])) & set(p.get("category_ids", []))]
-    if len(same) > 1:
+    if len(same) > 2:
         allp = same
     idx = next((i for i, x in enumerate(allp) if x["id"] == p["id"]), None)
     prev = summary(allp[idx - 1]) if idx is not None and len(allp) > 1 else None
     nxt = summary(allp[(idx + 1) % len(allp)]) if idx is not None and len(allp) > 1 else None
     if prev and nxt and prev["id"] == nxt["id"]:
         prev = None
+    if not admin:
+        p["blocks"] = [b for b in p.get("blocks", []) if not b.get("hidden")]
+        cs = p.get("case")
+        if isinstance(cs, dict):
+            hid = set(cs.get("hidden") or [])
+            p["case"] = {k: ([] if isinstance(v, list) else "") if k in hid else v for k, v in cs.items()}
+            for c in p["case"].get("palette") or []:
+                c.pop("review", None)
     related = [summary(x) for x in allp if x["id"] != p["id"] and set(x.get("category_ids", [])) & set(p.get("category_ids", [])) and x.get("visibility") != "private"][:3]
     ids = collect_media_ids(p) + [r["cover_media_id"] for r in related if r.get("cover_media_id")]
     for x in (prev, nxt):

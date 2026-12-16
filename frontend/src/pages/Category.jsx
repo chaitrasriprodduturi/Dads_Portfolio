@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft, X } from "lucide-react";
@@ -106,6 +106,7 @@ export default function Category() {
   const nav = useNavigate();
   const { categories } = useSite();
   const { projects, media, loading } = useProjects();
+  useEffect(() => { sessionStorage.setItem("np-last-work", window.location.pathname + window.location.search); }, [slug]);
   const c = categories.find((x) => x.slug === slug);
   const idx = categories.findIndex((x) => x.slug === slug);
   useTitle(c?.name || "Work", c?.description);

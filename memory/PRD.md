@@ -1,19 +1,21 @@
 # Nithish Prodduturi — Portfolio (PRD)
 
 ## Original problem statement (summary of the owner's words)
-Production-ready, award-worthy interactive portfolio for Nithish Prodduturi, multidisciplinary visual designer & video editor, Hyderabad. "From pixels to public spaces" editorial direction (ivory / near-black / orange). Real work only (Wix import + supplied assets), secure single-owner admin, persistent media, PDF flipbooks, contact enquiries with real email alerts.
+Production-ready, award-worthy interactive portfolio for Nithish Prodduturi, multidisciplinary visual designer & video editor, Hyderabad. "From pixels to public spaces" editorial direction (ivory / near-black / orange). Real work only, secure single-owner admin, persistent media, PDF flipbooks, contact enquiries with real email alerts.
 
-Latest refinement brief: refine, don't rebuild. Remove Recruiter page (/recruiter → /about). Project-free homepage with refined type. Work page gallery-first with six primary groups (All, Branding, Advertising, Motion & Video, DOOH & 3D, Print & Packaging, Digital & Illustration), keep Grid/Index/Immersive. Better project pages, DOOH/3D, flipbook, video, About, six-service Services, Contact with conditional fields, admin upgrades. Fonts: Space Grotesk / Manrope / Instrument Serif Italic. No fake work, testimonials, showreel or 360 mockups.
+Refinement brief: refine, don't rebuild; Recruiter removed; gallery-first Work page with six groups; refined pages; fonts Space Grotesk / Manrope / Instrument Serif Italic.
+
+Case-study brief (latest): integrate the owner's 39 case studies (matched by project URL) into existing project pages — new titles, brand, deliverable, overview, creative challenge, design approach, interactive colour palette (HEX from artwork, flagged for review when unsure), typography, layout & composition, design principles, design outcome; Mom's Mix palette marked client-specified; full admin editing (colours, picker, reorder, principles, section toggles, drafts/preview). No new pages, no changes to Home/About/Services/Contact.
 
 ## Architecture
-React (CRA) + FastAPI + MongoDB. Emergent Object Storage (media), Emergent managed email (enquiry alerts). Single-owner email+password admin (JWT cookie). PDFs rendered server-side to page images (PyMuPDF) → page-flip reader.
+React (CRA) + FastAPI + MongoDB. Emergent Object Storage (media), Emergent managed email. Single-owner email+password admin (JWT cookie). PDFs rendered server-side (PyMuPDF) → page-flip reader. Project `case` dict: category, challenge, approach, palette[{name,hex,purpose,review}], client_palette, typography, layout, fonts[], principles[], outcome, hidden[]. Brand = `client`, Deliverable = `deliverables` (string), Overview = `description`.
 
 ## Implemented
-- Initial build: public site, admin (projects, media, enquiries, settings), Wix import (21), supplied assets import, flipbooks, video player, compare slider.
-- 2026: Refinement pass — Recruiter removed + redirect; nav renumbered; homepage typography/roles line; Work page rewritten (compact header, group filters + sub-chips, balanced masonry, no marquee/Surprise Me); project page (deliverables, screens/fullscreen templates, prev/next within category); About (no marquee, competencies); Services (six groups, related thumbnails, ?service= preselect); Contact (new heading, job-specific fields); flipbook pinch zoom + softer flip; admin "Needs details" filter, deliverables field, table alignment fix.
-- Post-review fixes: sign-out returns to login; fast enquiries now get a clear message instead of silent drop; video controls always visible on touch; flipbook polling retries + fallback to standard PDF view.
+- Initial build, Wix import (21) + supplied assets (39 projects total).
+- Refinement pass (Work page, nav, homepage type, Services, Contact, admin needs-details, flipbook pinch).
+- 2026-12-16: Case studies — `backend/import_case_studies.py` (backup in `backend/backups/projects-20261216T195502.json`), all 39 populated; HEX sampled from artwork/PDF pages/video frames (review flags on ~17 uncertain colours, admin-only). New `components/project/CaseStudy.jsx` + `admin/CaseEditor.jsx`; project page reordered; Back to Work restores last gallery URL (Work & category pages); prev/next never duplicates; hidden blocks/sections and review flags stripped from public API.
 
 ## Backlog
-- P0: Private/draft media originals served without access check; PDF download restriction not enforced on original route; hidden blocks/locked project metadata in public responses.
-- P1: Session revocation on logout/password change; admin password recovery; CORS tightening; rate-limit IP source.
-- P2: Edit-conflict detection in editor; slideshow placeholder for unrendered pages; per-page share images; résumé upload (currently none set).
+- P0: Private/draft media served without access check; locked project metadata in public response; PDF download restriction on original route.
+- P1: Session revocation, password recovery, CORS tightening; preview unsaved edits without affecting the live page; edit-conflict detection; unsaved-changes warning.
+- P2: Drag-reorder for palette; immersive mode restore; category links when custom category label is set; résumé upload.
