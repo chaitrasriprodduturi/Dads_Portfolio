@@ -189,9 +189,10 @@ async function ingest(req, existing = null) {
       clean.width = Math.round(f0.w); clean.height = Math.round(f0.h);
       clean.pdf = { page_count: pages.length, pages, orientation: f0.w > f0.h * 1.05 ? "landscape" : f0.h > f0.w * 1.05 ? "portrait" : "square", rendered: 0, status: "processing" };
     }
+    if (["image", "pdf"].includes(kind) && !req.files?.thumb?.[0]) fail(422, "Previews were not generated. Please try the upload again.");
     const sha = await hashFile(file);
     if (!existing && !truthy(req.body.force)) {
-      const dup = await C("media").findOne({ sha256: sha, deleted: false }, NOID);
+      const dup = await C("media").findOne({ sha256: sha, deleted: false, "pdf.status": { $nin: ["processing", "error"] } }, NOID);
       if (dup) return { duplicate: true, media: publicMedia(dup) };
     }
     const mid = existing ? existing.id : nid();
@@ -234,7 +235,7 @@ async function accessMap() {
   if (accessCache && Date.now() - accessCache.t < 30000) return accessCache;
   const pub = new Set(); const priv = new Map();
   for (const p of await C("projects").find({ deleted: { $ne: true } }, NOID).toArray()) {
-    const ids = collectMediaIds(p);
+    const ids = collectMediaIds({ ...p, blocks: (p.blocks || []).filter((b) => !b?.hidden) });
     if (p.status !== "published") continue;
     if (p.visibility === "private") {
       for (const id of ids) priv.set(id, [...(priv.get(id) || []), p.id]);
@@ -780,7 +781,8 @@ async function start() {
   await client.connect();
   const imp = process.env.IMPORT_DATA_FILE;
   if (imp && (await C("projects").countDocuments({})) === 0) {
-    if (fs.existsSync(imp)) { console.log("Importing portfolio data from", imp); await importData(db, imp); } else console.warn("IMPORT_DATA_FILE not found:", imp);
+    if (!fs.existsSync(imp)) throw new Error(`IMPORT_DATA_FILE not found: ${imp}. Fix the path (nothing was created, so the import can run on the next start).`);
+    console.log("Importing portfolio data from", imp); await importData(db, imp);
   }
   await C("projects").createIndex({ slug: 1 });
   await C("media").createIndex({ id: 1 });

@@ -4,7 +4,7 @@ import { api } from "../lib/api";
 
 const CHUNK = 8 * 1024 * 1024;
 let caps = null;
-const capabilities = () => (caps ||= api.get("/").then((r) => !!r.data?.client_processing).catch(() => false));
+const capabilities = () => (caps ||= api.get("/").then((r) => !!r.data?.client_processing).catch((e) => { caps = null; throw e; }));
 
 const toBlob = (canvas, q) => new Promise((ok) => canvas.toBlob((b) => {
   if (b && b.type === "image/webp") return ok(b);
