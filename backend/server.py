@@ -943,6 +943,23 @@ async def export():
     return JSONResponse(data, headers={"Content-Disposition": f'attachment; filename="portfolio-backup-{datetime.now().strftime("%Y%m%d")}.json"'})
 
 
+MIGRATION_DIR = Path("/root/np-deploy/out")
+
+
+@api.get("/admin/migration/files", dependencies=[Depends(require_admin)])
+async def migration_files():
+    files = sorted(MIGRATION_DIR.glob("*.zip")) if MIGRATION_DIR.exists() else []
+    return [{"name": f.name, "size": f.stat().st_size} for f in files]
+
+
+@api.get("/admin/migration/files/{name}", dependencies=[Depends(require_admin)])
+async def migration_file(name: str):
+    f = MIGRATION_DIR / name
+    if not re.fullmatch(r"[A-Za-z0-9._-]+\.zip", name) or not f.is_file():
+        raise HTTPException(404, "Not found")
+    return FileResponse(f, media_type="application/zip", filename=name, headers={"Cache-Control": "no-store"})
+
+
 @api.get("/sitemap.xml")
 async def sitemap(req: Request):
     host = req.headers.get("x-forwarded-host") or req.headers.get("host")

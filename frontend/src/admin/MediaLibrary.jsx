@@ -5,6 +5,7 @@ import { api, errMsg, mediaUrl } from "../lib/api";
 import { Thumb } from "../components/media/Img";
 import { DropZone, Field, Input, Modal, UploadList, fmtBytes, useUploader } from "./ui";
 import { PageTitle } from "./AdminApp";
+import { uploadMedia } from "./prepare";
 
 const KINDS = [["", "All"], ["image", "Images"], ["svg", "SVG"], ["gif", "GIF"], ["video", "Video"], ["pdf", "PDF"]];
 
@@ -77,8 +78,8 @@ function Detail({ m, onChange, onClose }) {
   useEffect(() => { setF({ title: m.title, alt: m.alt, folder: m.folder }); }, [m]);
   const save = async () => { await api.patch(`/admin/media/${m.id}`, f); toast("Saved"); onChange(); };
   const replace = async (file) => {
-    const fd = new FormData(); fd.append("file", file); setBusy(true);
-    try { await api.post(`/admin/media/${m.id}/replace`, fd, { timeout: 0 }); toast("File replaced everywhere it is used"); onChange(); } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
+    setBusy(true);
+    try { await uploadMedia({ file, replaceId: m.id }); toast("File replaced everywhere it is used"); onChange(); } catch (e) { toast.error(errMsg(e)); } finally { setBusy(false); }
   };
   const del = async () => {
     const used = m.used_in?.length ? `\n\nUsed in: ${m.used_in.map((u) => u.title).join(", ")}. It will disappear from those places.` : "";

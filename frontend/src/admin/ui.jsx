@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
-import { api, errMsg } from "../lib/api";
+import { errMsg } from "../lib/api";
+import { uploadMedia } from "./prepare";
 
 export const ACCEPT = ".jpg,.jpeg,.png,.webp,.svg,.gif,.mp4,.webm,.pdf";
 const EXT = ACCEPT.replaceAll(".", "").split(",");
@@ -82,11 +83,9 @@ export function useUploader(folder = "Uploads") {
     while (running.current < 2 && queue.current.length) {
       const it = queue.current.shift();
       running.current += 1;
-      const fd = new FormData();
-      fd.append("file", it.file); fd.append("folder", folder); fd.append("force", it.force ? "true" : "false");
-      patch(it.id, { status: "uploading", progress: 0, error: "" });
-      api.post("/admin/media", fd, { onUploadProgress: (e) => patch(it.id, { progress: e.total ? Math.round((e.loaded / e.total) * 100) : 0 }), timeout: 0 })
-        .then((r) => patch(it.id, { status: r.data.duplicate ? "duplicate" : "done", media: r.data.media, progress: 100 }))
+      patch(it.id, { status: "uploading", progress: 0, error: "", stage: "" });
+      uploadMedia({ file: it.file, folder, force: it.force, onProgress: (p) => patch(it.id, { progress: p }), onStage: (s) => patch(it.id, { stage: s }) })
+        .then((d) => patch(it.id, { status: d.duplicate ? "duplicate" : "done", media: d.media, progress: 100, stage: "" }))
         .catch((e) => patch(it.id, { status: "failed", error: errMsg(e) }))
         .finally(() => { running.current -= 1; run(); });
     }
@@ -138,6 +137,7 @@ export function UploadList({ up }) {
           <span className="flex-1 truncate">{it.name}</span>
           <span className="meta text-mute w-16 text-right">{fmtBytes(it.size)}</span>
           <span className="w-28">
+            {it.status === "uploading" && it.stage && it.stage !== "uploading" && <span className="meta text-mute block" data-testid="upload-stage">{it.stage === "preparing" ? "Preparing previews…" : `Rendering ${it.stage}`}</span>}
             {it.status === "uploading" && <span className="block h-1 bg-line"><span className="block h-1 bg-signal transition-[width]" style={{ width: `${it.progress}%` }} /></span>}
             {it.status === "done" && <span className="text-[#1f9a4f] meta">Uploaded</span>}
             {it.status === "queued" && <span className="meta text-mute">Queued</span>}

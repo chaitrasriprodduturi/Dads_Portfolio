@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
 import { api, BASE, errMsg } from "../lib/api";
 import { useSite } from "../lib/api";
 import { Thumb } from "../components/media/Img";
-import { Area, Field, Input, ListEditor, Tags } from "./ui";
+import { Area, Field, Input, ListEditor, Tags, fmtBytes } from "./ui";
 import { MediaPicker } from "./MediaLibrary";
 import { PageTitle } from "./AdminApp";
 
@@ -101,6 +101,21 @@ function Security() {
         <button className="a-btn a-btn-p" onClick={change} data-testid="change-password-btn">Update password</button></div>
       <div className="space-y-3"><h3 className="font-display text-xl">Backup</h3><p className="text-sm text-mute">Download every project, category, setting, enquiry and media record as JSON. Media files stay safely in persistent storage.</p>
         <a className="a-btn" href={`${BASE}/api/admin/export`} data-testid="export-backup">Download backup</a></div>
+      <MigrationFiles />
+    </div>
+  );
+}
+
+function MigrationFiles() {
+  const [files, setFiles] = useState([]);
+  useEffect(() => { api.get("/admin/migration/files").then((r) => setFiles(Array.isArray(r.data) ? r.data : [])).catch(() => {}); }, []);
+  if (!files.length) return null;
+  return (
+    <div className="space-y-3 md:col-span-2" data-testid="migration-files"><h3 className="font-display text-xl">Hostinger package</h3>
+      <p className="text-sm text-mute">Everything needed to host this site yourself. The PRIVATE file contains your data and login, so keep it out of GitHub and public folders.</p>
+      <ul className="divide-y divide-line border border-line">{files.map((f) => (
+        <li key={f.name} className="flex items-center justify-between gap-3 px-4 py-3 text-sm"><span className="break-all">{f.name}</span>
+          <span className="flex items-center gap-3 shrink-0"><span className="text-mute">{fmtBytes(f.size)}</span><a className="a-btn !py-1" href={`${BASE}/api/admin/migration/files/${f.name}`} data-testid={`download-${f.name}`}>Download</a></span></li>))}</ul>
     </div>
   );
 }
